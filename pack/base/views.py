@@ -4,15 +4,16 @@ from django.contrib.auth.decorators import login_required
 from django.utils.decorators import method_decorator
 from django.contrib import messages
 from django.core.files.storage import default_storage
-
-from .models import Affinity, UserRequest, ProcessedAffinity, ProcessedFootage, Query, TemplateFile, Video, AdsQuery, Footage, ContentSourceChoices
-from .forms import SignupForm, UserRequestForm, UpdateQueryForm, UploadFileForm, UploadFootageForm
+from django.contrib.auth.mixins import LoginRequiredMixin
+from .models import Dog, Affinity, UserRequest, ProcessedAffinity, ProcessedFootage, Query, TemplateFile, Video, AdsQuery, Footage, ContentSourceChoices
+from .forms import SignupForm, UserRequestForm, UpdateQueryForm, UploadFileForm, UploadFootageForm, DogForm
 from .utils.generic_utils import str_to_dict, create_media_file_structure
 from loguru import logger
 from django.http import FileResponse
 import os
 from django.views import View
-from django.views.generic.edit import UpdateView, DeleteView
+from django.views.generic.edit import UpdateView, DeleteView, CreateView
+from django.views.generic import ListView
 from django.urls import reverse_lazy
 from django.views import generic
 
@@ -27,14 +28,63 @@ def logout_view(request):
     logout(request)
     return redirect('login')
 
+class HomeView(ListView):
+    """
+    Class-based view for the dashboard/home page.
+    If authenticated, it lists only the dogs belonging to the current user.
+    """
+    model = Dog
+    template_name = 'base/home.html'
+    context_object_name = 'my_dogs'  # This is the variable name we will use in the HTML loop
 
-def home_view(request):
-    create_media_file_structure()
+    def get_queryset(self):
+        # If the user is logged in, only fetch their dogs. Otherwise, return an empty list.
+        if self.request.user.is_authenticated:
+            return Dog.objects.filter(owner=self.request.user)
+        return Dog.objects.none()
 
-    context = {"form":SignupForm}
-    return render(request, "base/home.html", context)
+
+class DogCreateView(LoginRequiredMixin, CreateView):
+    model = Dog
+    form_class = DogForm
+    template_name = 'base/add_dog.html'
+    success_url = reverse_lazy('home')
+
+    def form_valid(self, form):
+        # Intercept the form submission to assign the current logged-in user as the owner
+        form.instance.owner = self.request.user
+        return super().form_valid(form)
 
 
+
+class DogUpdateView(LoginRequiredMixin, UpdateView):
+    """
+    Class-based view to edit an existing dog profile.
+    Requires authentication and checks ownership.
+    """
+    model = Dog
+    form_class = DogForm
+    template_name = 'base/edit_dog.html'
+    success_url = reverse_lazy('home')
+
+    def get_queryset(self):
+        # SECURITY FIRST: Restricts the scope so users can ONLY edit dogs
+        # that belong specifically to them. Everyone else gets a 404 page.
+        return Dog.objects.filter(owner=self.request.user)
+
+
+
+class UserDogsListView(LoginRequiredMixin, ListView):
+    """
+    Dedicated page to list and manage all dogs belonging to the logged-in user.
+    """
+    model = Dog
+    template_name = 'base/user_dogs.html'
+    context_object_name = 'my_dogs'
+
+    def get_queryset(self):
+        # Fetch only the dogs owned by the current user
+        return Dog.objects.filter(owner=self.request.user)
 
 @login_required(login_url="login")
 def cart_view(request, query_params: str):

@@ -2,20 +2,127 @@
 {% load static %}
 
 {% block content %}
-    <div class="welcome-section" style="flex: 1; min-width: 320px;">
-        <h1 class="display-4" style="text-align: center;">Zapraszamy do Watahy!</h1>
-        <h5 class="display-8" style="text-align: center;">Pierwszej sieci społecznościowej dla Właścicieli i Psów!</h5>
+                {% if user.is_authenticated %}
+<div class="dashboard-layout" style="display: flex; gap: 25px; flex-wrap: wrap; align-items: flex-start;">
 
-        <!-- Centered Logo -->
-        <div style="display: flex; justify-content: center; margin: 30px 0;">
-            <img src="{% static 'images/MAIN LOGO.png' %}" alt="Wataha Logo" style="max-width: 320px; width: 100%; height: auto;">
-        </div>
+            <!-- LEFT SIDEBAR: Navigation & Tools -->
+            <aside class="sidebar-left" style="flex: 0 0 260px; min-width: 240px;">
+                <div style="background-color: rgba(255, 255, 255, 0.05); border: 1px solid #333; border-radius: 12px; padding: 20px;">
+                    <h5 style="margin-bottom: 15px; font-weight: bold; color: #fff;">Nawigacja</h5>
+                    <ul style="list-style: none; padding: 0; margin: 0;">
+                        <li style="margin-bottom: 12px;">
+                            <a href="#" style="display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; padding: 10px; border-radius: 8px; background-color: rgba(204, 54, 54, 0.15); transition: background 0.2s;">
+                                <span style="font-size: 1.2rem;">📍</span>
+                                <strong style="color: #cc3636;">Dodaj lokalizację psa</strong>
+                            </a>
+                        </li>
+                        <li style="margin-bottom: 12px;">
+                            <a href="#" style="display: flex; align-items: center; gap: 10px; color: #ccc; text-decoration: none; padding: 10px; border-radius: 8px; transition: background 0.2s;">
+                                <span style="font-size: 1.2rem;">👥</span>
+                                <span>Moja Wataha (Znajomi)</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
 
-        <div class="row even">
-            <p style="color: #cc3636;" class="flex-center p-3">Jeżeli nie posiadasz konta, prosimy o rejestrację.</p>
-        </div>
+            <!-- CENTER COLUMN: Main Content Feed -->
+            <main class="main-feed" style="flex: 1; min-width: 320px; display: flex; flex-direction: column; gap: 20px;">
+
+                <!-- Section 1: My Dogs Info -->
+<section class="feed-card" style="background-color: rgba(255, 255, 255, 0.05); border: 1px solid #333; border-radius: 12px; padding: 20px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <h4 style="margin: 0; font-weight: bold; display: flex; align-items: center; gap: 10px;">
+            <span>🐾</span> Twoje Psy ({% if my_dogs %}{{ my_dogs|length }}{% else %}0{% endif %})
+        </h4>
+        <a href="{% url 'add-dog' %}" style="color: #cc3636; text-decoration: none; font-weight: bold; font-size: 0.9rem;">+ Dodaj psa</a>
     </div>
 
+        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+            <!-- Loop through the user's dogs -->
+            {% for dog in my_dogs %}
+    <a href="{% url 'edit-dog' dog.pk %}" style="text-decoration: none; flex: 1; min-width: 180px;">
+        <div class="dog-card" style="background: rgba(255,255,255,0.03); border: 1px solid #444; border-radius: 10px; padding: 15px; display: flex; align-items: center; gap: 12px; transition: background 0.2s, transform 0.2s; cursor: pointer;"
+             onmouseover="this.style.background='rgba(255,255,255,0.07)'; this.style.transform='translateY(-2px)';"
+             onmouseout="this.style.background='rgba(255,255,255,0.03)'; this.style.transform='translateY(0)';">
+            <div style="font-size: 2rem;">🐕</div>
+            <div>
+                <strong style="display: block; color: #fff; font-size: 1.1rem;">{{ dog.name }}</strong>
+                <span style="display: block; color: #aaa; font-size: 0.85rem;">{{ dog.breed.name }}</span>
+                <small style="color: #666; font-size: 0.8rem;">Wiek: {{ dog.age }} {% if dog.age == 1 %}rok{% elif dog.age < 5 %}lata{% else %}lat{% endif %}</small>
+                <span style="display: block; color: #cc3636; font-size: 0.75rem; font-weight: bold; margin-top: 4px;">⚙️ Edytuj</span>
+            </div>
+        </div>
+    </a>
+{% empty %}
+    <!-- Show this if the loop returns absolutely nothing -->
+    <div style="background: rgba(255,255,255,0.02); border: 1px dashed #555; border-radius: 10px; padding: 20px; text-align: center; width: 100%;">
+        <p style="color: #888; margin-bottom: 10px;">Nie dodałeś jeszcze żadnego psa do swojej watahy.</p>
+        <a href="{% url 'add-dog' %}" style="color: #cc3636; text-decoration: none; font-weight: bold;">+ Stwórz pierwszy profil</a>
+    </div>
+{% endfor %}
+        </div>
+    </section>
+
+                <!-- Section 2: List of Walks (Future Feature Placeholder) -->
+                <section class="feed-card" style="background-color: rgba(255, 255, 255, 0.05); border: 1px solid #333; border-radius: 12px; padding: 20px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                        <h4 style="margin-index: 0; font-weight: bold; display: flex; align-items: center; gap: 10px;">
+                            <span>🦮</span> Nadchodzące Spacery
+                        </h4>
+                        <span style="font-size: 0.8rem; background: #cc3636; color: white; padding: 2px 8px; border-radius: 20px; font-weight: bold;">WKRÓTCE</span>
+                    </div>
+                    <p style="color: #888;">Tutaj pojawi się harmonogram Twoich nadchodzących spacerów oraz wspólnych wyjść z innymi psami z okolicy.</p>
+                </section>
+
+                <!-- Section 3: Social Feed Mockup -->
+                <section class="feed-card" style="background-color: rgba(255, 255, 255, 0.05); border: 1px solid #333; border-radius: 12px; padding: 20px;">
+                    <h4 style="margin-bottom: 15px; font-weight: bold; display: flex; align-items: center; gap: 10px;">
+                        <span>💬</span> Aktualności z Twojej Okolicy
+                    </h4>
+
+                    <!-- Fake Post Item -->
+                    <div style="background: rgba(255,255,255,0.02); border: 1px solid #222; border-radius: 8px; padding: 15px; margin-bottom: 15px;">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                            <div style="width: 40px; height: 40px; background: #444; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">R</div>
+                            <div>
+                                <strong style="display: block;">Reksio (Golden Retriever)</strong>
+                                <small style="color: #666;">Przed chwilą • Warszawa</small>
+                            </div>
+                        </div>
+                        <p style="margin: 0; color: #ddd;">Szukam towarzysza do biegania po Polu Mokotowskim dzisiaj o 18:00! Ktoś chętny? 🐕🐾</p>
+                    </div>
+                </section>
+
+            </main>
+
+            <!-- RIGHT SIDEBAR: Extra Widget Column (Like FB active friends/events) -->
+            <aside class="sidebar-right" style="flex: 0 0 240px; min-width: 220px;">
+                <div style="background-color: rgba(255, 255, 255, 0.05); border: 1px solid #333; border-radius: 12px; padding: 20px;">
+                    <h5 style="margin-bottom: 15px; font-weight: bold; color: #fff;">Aktywne psy w pobliżu</h5>
+                    <p style="color: #666; font-size: 0.9rem;">Włącz lokalizację, by zobaczyć psy spacerujące w Twojej okolicy.</p>
+                </div>
+            </aside>
+
+        </div>
+
+            {% else %}
+                    <div class="welcome-section" style="flex: 1; min-width: 320px;">
+                        <h1 class="display-4" style="text-align: center;">Zapraszamy do Watahy!</h1>
+                        <h5 class="display-8" style="text-align: center;">Pierwszej sieci społecznościowej dla Właścicieli i Psów!</h5>
+
+                        <!-- Centered Logo -->
+                        <div style="display: flex; justify-content: center; margin: 30px 0;">
+                            <img src="{% static 'images/MAIN LOGO.png' %}" alt="Wataha Logo" style="max-width: 320px; width: 100%; height: auto;">
+                        </div>
+
+                        <div class="row even">
+                            <p style="color: #cc3636;" class="flex-center p-3">Jeżeli nie posiadasz konta, prosimy o rejestrację.</p>
+                        </div>
+                    </div>
+
+
+{% endif %}
 
 </div>
 {% endblock %}

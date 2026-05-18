@@ -4,6 +4,46 @@ from django.contrib.auth.models import User
 from django.core.validators import MinValueValidator, MaxValueValidator
 
 
+class Breed(models.Model):
+    """
+    Represents a specific dog breed and its physical/behavioral traits.
+
+    Attributes:
+        name (str): The common name of the breed (e.g., Golden Retriever).
+        weight_min (float): The typical minimum weight for the breed in kg.
+        weight_max (float): The typical maximum weight for the breed in kg.
+        is_dangerous (bool): True if the breed is on the local legally restricted/dangerous list.
+        is_hunting (bool): True if the breed is historically or functionally a hunting dog.
+    """
+    name = models.CharField(max_length=50)
+    weight_min = models.FloatField()
+    weight_max = models.FloatField()
+    is_dangerous = models.BooleanField()
+    is_hunting = models.BooleanField()
+
+    def __str__(self):
+        return self.name
+
+
+class Dog(models.Model):
+    """
+    Represents an individual dog profile on the Wataha platform.
+
+    Attributes:
+        name (str): The dog's given name.
+        age (int): The dog's age in years.
+        breed (ForeignKey): The Breed instance this dog belongs to.
+    """
+    name = models.CharField(max_length=20)
+    age = models.IntegerField()
+    breed = models.ForeignKey(Breed, on_delete=models.CASCADE)
+    owner = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True)
+    def __str__(self):
+        # Fixed: You can't directly add a string to a model instance object (self.breed).
+        # Using an f-string safely extracts the breed name.
+        return f"{self.name} - {self.breed.name}"
+
+
 
 class Brand(models.Model):
     name = models.CharField(max_length=55)

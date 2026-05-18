@@ -1,6 +1,6 @@
 from django.forms import ModelForm
 from django import forms
-from .models import UserRequest, Query, Brand, TemplateFile, Footage
+from .models import UserRequest, Query, Brand, TemplateFile, Footage, Dog
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
@@ -17,6 +17,32 @@ class SignupForm(UserCreationForm):
     class Meta:
         model = User
         fields = ("username", "email",)
+
+
+class DogForm(forms.ModelForm):
+    """Form to register a new dog profile on the platform."""
+    class Meta:
+        model = Dog
+        fields = ['name', 'age', 'breed']
+        labels = {
+            'name': 'Imię psa',
+            'age': 'Wiek (w latach)',
+            'breed': 'Rasa psa',
+        }
+        # Adding CSS styling hooks to match our modern layout
+        widgets = {
+            'name': forms.TextInput(attrs={
+                'style': 'width: 100%; padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid #444; border-radius: 6px; color: #fff; margin-bottom: 15px;'
+            }),
+            'age': forms.NumberInput(attrs={
+                'style': 'width: 100%; padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid #444; border-radius: 6px; color: #fff; margin-bottom: 15px;',
+                'min': '0'
+            }),
+            'breed': forms.Select(attrs={
+                'style': 'width: 100%; padding: 10px; background: #222; border: 1px solid #444; border-radius: 6px; color: #fff; margin-bottom: 15px;'
+            }),
+        }
+
 
 
 class ImagesModelChoiceField(forms.ModelChoiceField):

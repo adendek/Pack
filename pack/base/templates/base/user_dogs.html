@@ -1,0 +1,53 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<div class="user-dogs-container" style="max-width: 1000px; margin: 0 auto; padding: 40px 20px;">
+
+    <!-- Page Header -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding-bottom: 15px; border-bottom: 1px solid #333;">
+        <h2 style="margin: 0; font-weight: bold; color: #fff; display: flex; align-items: center; gap: 12px;">
+            <span>🐾</span> Moja Wataha (Moje Psy)
+        </h2>
+        <a href="{% url 'add-dog' %}" style="padding: 10px 20px; background-color: #cc3636; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; transition: background 0.2s;">
+            + Dodaj psa
+        </a>
+    </div>
+
+    <!-- Dog Grid -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+        
+        {% for dog in my_dogs %}
+            <a href="{% url 'edit-dog' dog.pk %}" style="text-decoration: none;">
+                <div class="dog-card" style="background: rgba(255,255,255,0.05); border: 1px solid #444; border-radius: 12px; padding: 25px; display: flex; align-items: center; gap: 20px; transition: background 0.2s, transform 0.2s; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2);" 
+                     onmouseover="this.style.background='rgba(255,255,255,0.08)'; this.style.transform='translateY(-4px)';" 
+                     onmouseout="this.style.background='rgba(255,255,255,0.05)'; this.style.transform='translateY(0)';">
+                    
+                    <div style="font-size: 3.5rem; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 50%;">🐕</div>
+                    
+                    <div>
+                        <h3 style="margin: 0 0 5px 0; color: #fff; font-weight: bold;">{{ dog.name }}</h3>
+                        <span style="display: block; color: #aaa; font-size: 0.95rem; margin-bottom: 8px;">{{ dog.breed.name }}</span>
+                        <div style="display: flex; gap: 15px;">
+                            <small style="color: #888; font-size: 0.85rem;">Wiek: <strong style="color: #ccc;">{{ dog.age }} {% if dog.age == 1 %}rok{% elif dog.age < 5 %}lata{% else %}lat{% endif %}</strong></small>
+                        </div>
+                        <span style="display: inline-block; color: #cc3636; font-size: 0.85rem; font-weight: bold; margin-top: 12px; border-top: 1px solid #444; padding-top: 8px; width: 100%;">
+                            ⚙️ Edytuj profil
+                        </span>
+                    </div>
+                </div>
+            </a>
+        {% empty %}
+            <!-- Empty State -->
+            <div style="grid-column: 1 / -1; background: rgba(255,255,255,0.02); border: 2px dashed #555; border-radius: 12px; padding: 40px; text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 15px;">🦴</div>
+                <h4 style="color: #fff; margin-bottom: 10px;">Brak psów w Twojej watasze</h4>
+                <p style="color: #888; margin-bottom: 20px;">Nie dodałeś jeszcze żadnego psa. Dodaj profil swojego pupila, aby w pełni korzystać z aplikacji!</p>
+                <a href="{% url 'add-dog' %}" style="display: inline-block; padding: 10px 20px; background-color: #cc3636; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;">
+                    Stwórz pierwszy profil
+                </a>
+            </div>
+        {% endfor %}
+
+    </div>
+</div>
+{% endblock %}

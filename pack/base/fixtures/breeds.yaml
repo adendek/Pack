@@ -1,0 +1,1433 @@
+- model: base.breed
+  pk: 1
+  fields:
+    name: "Golden Retriever"
+    weight_min: 25.0
+    weight_max: 36.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 2
+  fields:
+    name: "German Shepherd"
+    weight_min: 22.0
+    weight_max: 40.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 3
+  fields:
+    name: "Siberian Husky"
+    weight_min: 16.0
+    weight_max: 27.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 4
+  fields:
+    name: "Labrador Retriever"
+    weight_min: 25.0
+    weight_max: 36.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 5
+  fields:
+    name: "Beagle"
+    weight_min: 9.0
+    weight_max: 14.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 6
+  fields:
+    name: "French Bulldog"
+    weight_min: 8.0
+    weight_max: 14.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 7
+  fields:
+    name: "Border Collie"
+    weight_min: 12.0
+    weight_max: 20.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 8
+  fields:
+    name: "Standard Poodle"
+    weight_min: 20.0
+    weight_max: 32.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 9
+  fields:
+    name: "Chihuahua"
+    weight_min: 1.5
+    weight_max: 3.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 10
+  fields:
+    name: "Rottweiler"
+    weight_min: 35.0
+    weight_max: 60.0
+    is_dangerous: true
+    is_hunting: false
+
+- model: base.breed
+  pk: 11
+  fields:
+    name: "American Pit Bull Terrier"
+    weight_min: 16.0
+    weight_max: 30.0
+    is_dangerous: true
+    is_hunting: false
+
+- model: base.breed
+  pk: 12
+  fields:
+    name: "Dachshund"
+    weight_min: 5.0
+    weight_max: 12.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 13
+  fields:
+    name: "Jack Russell Terrier"
+    weight_min: 5.0
+    weight_max: 8.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 14
+  fields:
+    name: "Yorkshire Terrier"
+    weight_min: 1.5
+    weight_max: 3.5
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 15
+  fields:
+    name: "Boxer"
+    weight_min: 25.0
+    weight_max: 32.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 16
+  fields:
+    name: "Great Dane"
+    weight_min: 45.0
+    weight_max: 90.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 17
+  fields:
+    name: "Bernese Mountain Dog"
+    weight_min: 35.0
+    weight_max: 55.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 18
+  fields:
+    name: "Cocker Spaniel"
+    weight_min: 11.0
+    weight_max: 16.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 19
+  fields:
+    name: "Shih Tzu"
+    weight_min: 4.0
+    weight_max: 7.5
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 20
+  fields:
+    name: "Doberman"
+    weight_min: 32.0
+    weight_max: 45.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 21
+  fields:
+    name: "Cavalier King Charles Spaniel"
+    weight_min: 5.4
+    weight_max: 8.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 22
+  fields:
+    name: "Maltese"
+    weight_min: 3.0
+    weight_max: 4.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 23
+  fields:
+    name: "Pug"
+    weight_min: 6.0
+    weight_max: 8.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 24
+  fields:
+    name: "Chart Polski"
+    weight_min: 30.0
+    weight_max: 45.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 25
+  fields:
+    name: "Owczarek Podhalański"
+    weight_min: 45.0
+    weight_max: 65.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 26
+  fields:
+    name: "Shiba Inu"
+    weight_min: 8.0
+    weight_max: 11.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 27
+  fields:
+    name: "Akita"
+    weight_min: 32.0
+    weight_max: 54.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 28
+  fields:
+    name: "American Bulldog"
+    weight_min: 27.0
+    weight_max: 54.0
+    is_dangerous: true
+    is_hunting: false
+
+- model: base.breed
+  pk: 29
+  fields:
+    name: "Dogo Argentino"
+    weight_min: 35.0
+    weight_max: 45.0
+    is_dangerous: true
+    is_hunting: true
+
+- model: base.breed
+  pk: 30
+  fields:
+    name: "Caucasian Shepherd Dog"
+    weight_min: 45.0
+    weight_max: 75.0
+    is_dangerous: true
+    is_hunting: false
+
+- model: base.breed
+  pk: 31
+  fields:
+    name: "Tosa Inu"
+    weight_min: 45.0
+    weight_max: 60.0
+    is_dangerous: true
+    is_hunting: false
+
+- model: base.breed
+  pk: 32
+  fields:
+    name: "Cane Corso"
+    weight_min: 40.0
+    weight_max: 50.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 33
+  fields:
+    name: "Great Pyrenees"
+    weight_min: 36.0
+    weight_max: 54.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 34
+  fields:
+    name: "Newfoundland"
+    weight_min: 50.0
+    weight_max: 70.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 35
+  fields:
+    name: "Saint Bernard"
+    weight_min: 54.0
+    weight_max: 82.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 36
+  fields:
+    name: "Irish Setter"
+    weight_min: 24.0
+    weight_max: 32.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 37
+  fields:
+    name: "English Pointer"
+    weight_min: 20.0
+    weight_max: 34.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 38
+  fields:
+    name: "Weimaraner"
+    weight_min: 25.0
+    weight_max: 40.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 39
+  fields:
+    name: "Vizsla"
+    weight_min: 18.0
+    weight_max: 30.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 40
+  fields:
+    name: "Bloodhound"
+    weight_min: 36.0
+    weight_max: 50.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 41
+  fields:
+    name: "Basset Hound"
+    weight_min: 20.0
+    weight_max: 34.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 42
+  fields:
+    name: "Greyhound"
+    weight_min: 26.0
+    weight_max: 40.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 43
+  fields:
+    name: "Whippet"
+    weight_min: 6.8
+    weight_max: 14.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 44
+  fields:
+    name: "Afghan Hound"
+    weight_min: 20.0
+    weight_max: 27.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 45
+  fields:
+    name: "Alaskan Malamute"
+    weight_min: 32.0
+    weight_max: 43.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 46
+  fields:
+    name: "Samoyed"
+    weight_min: 16.0
+    weight_max: 30.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 47
+  fields:
+    name: "Chow Chow"
+    weight_min: 20.0
+    weight_max: 32.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 48
+  fields:
+    name: "Boston Terrier"
+    weight_min: 4.5
+    weight_max: 11.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 49
+  fields:
+    name: "English Bulldog"
+    weight_min: 18.0
+    weight_max: 25.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 50
+  fields:
+    name: "Staffordshire Bull Terrier"
+    weight_min: 11.0
+    weight_max: 17.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 51
+  fields:
+    name: "Bull Terrier"
+    weight_min: 22.0
+    weight_max: 38.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 52
+  fields:
+    name: "Miniature Schnauzer"
+    weight_min: 5.4
+    weight_max: 9.1
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 53
+  fields:
+    name: "Giant Schnauzer"
+    weight_min: 25.0
+    weight_max: 48.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 54
+  fields:
+    name: "Pembroke Welsh Corgi"
+    weight_min: 10.0
+    weight_max: 14.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 55
+  fields:
+    name: "Border Terrier"
+    weight_min: 5.1
+    weight_max: 7.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 56
+  fields:
+    name: "Australian Shepherd"
+    weight_min: 16.0
+    weight_max: 29.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 57
+  fields:
+    name: "Belgian Malinois"
+    weight_min: 20.0
+    weight_max: 34.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 58
+  fields:
+    name: "Cardigan Welsh Corgi"
+    weight_min: 11.0
+    weight_max: 17.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 59
+  fields:
+    name: "Shetland Sheepdog"
+    weight_min: 6.4
+    weight_max: 12.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 60
+  fields:
+    name: "Colie (Rough/Smooth)"
+    weight_min: 20.0
+    weight_max: 34.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 61
+  fields:
+    name: "Old English Sheepdog"
+    weight_min: 27.0
+    weight_max: 45.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 62
+  fields:
+    name: "Australian Cattle Dog"
+    weight_min: 15.0
+    weight_max: 22.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 63
+  fields:
+    name: "Bouvier des Flandres"
+    weight_min: 27.0
+    weight_max: 45.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 64
+  fields:
+    name: "Briard"
+    weight_min: 25.0
+    weight_max: 41.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 65
+  fields:
+    name: "Puli"
+    weight_min: 10.0
+    weight_max: 15.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 66
+  fields:
+    name: "Komondor"
+    weight_min: 40.0
+    weight_max: 60.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 67
+  fields:
+    name: "English Mastiff"
+    weight_min: 54.0
+    weight_max: 100.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 68
+  fields:
+    name: "Bullmastiff"
+    weight_min: 41.0
+    weight_max: 59.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 69
+  fields:
+    name: "Tibetan Mastiff"
+    weight_min: 34.0
+    weight_max: 73.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 70
+  fields:
+    name: "Spanish Mastiff"
+    weight_min: 50.0
+    weight_max: 90.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 71
+  fields:
+    name: "Pyrenean Mastiff"
+    weight_min: 55.0
+    weight_max: 100.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 72
+  fields:
+    name: "Neapolitan Mastiff"
+    weight_min: 50.0
+    weight_max: 70.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 73
+  fields:
+    name: "Leonberger"
+    weight_min: 41.0
+    weight_max: 75.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 74
+  fields:
+    name: "Landseer"
+    weight_min: 45.0
+    weight_max: 68.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 75
+  fields:
+    name: "Irish Wolfhound"
+    weight_min: 47.0
+    weight_max: 54.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 76
+  fields:
+    name: "Scottish Deerhound"
+    weight_min: 34.0
+    weight_max: 50.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 77
+  fields:
+    name: "Borzoi"
+    weight_min: 27.0
+    weight_max: 48.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 78
+  fields:
+    name: "Saluki"
+    weight_min: 18.0
+    weight_max: 27.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 79
+  fields:
+    name: "Basenji"
+    weight_min: 9.0
+    weight_max: 11.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 80
+  fields:
+    name: "Rhodesian Ridgeback"
+    weight_min: 30.0
+    weight_max: 41.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 81
+  fields:
+    name: "Dalmatian"
+    weight_min: 16.0
+    weight_max: 32.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 82
+  fields:
+    name: "Great Gascony Blue"
+    weight_min: 30.0
+    weight_max: 38.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 83
+  fields:
+    name: "English Foxhound"
+    weight_min: 25.0
+    weight_max: 34.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 84
+  fields:
+    name: "Otterhound"
+    weight_min: 30.0
+    weight_max: 52.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 85
+  fields:
+    name: "Harrier"
+    weight_min: 20.0
+    weight_max: 27.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 86
+  fields:
+    name: "English Setter"
+    weight_min: 20.0
+    weight_max: 36.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 87
+  fields:
+    name: "Gordon Setter"
+    weight_min: 20.0
+    weight_max: 36.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 88
+  fields:
+    name: "Brittany Spaniel"
+    weight_min: 14.0
+    weight_max: 20.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 89
+  fields:
+    name: "German Shorthaired Pointer"
+    weight_min: 20.0
+    weight_max: 32.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 90
+  fields:
+    name: "German Wirehaired Pointer"
+    weight_min: 25.0
+    weight_max: 32.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 91
+  fields:
+    name: "Spinone Italiano"
+    weight_min: 28.0
+    weight_max: 37.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 92
+  fields:
+    name: "Bracco Italiano"
+    weight_min: 25.0
+    weight_max: 40.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 93
+  fields:
+    name: "Wirehaired Pointing Griffon"
+    weight_min: 23.0
+    weight_max: 27.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 94
+  fields:
+    name: "Chesapeake Bay Retriever"
+    weight_min: 25.0
+    weight_max: 36.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 95
+  fields:
+    name: "Flat-Coated Retriever"
+    weight_min: 25.0
+    weight_max: 36.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 96
+  fields:
+    name: "Curly-Coated Retriever"
+    weight_min: 27.0
+    weight_max: 41.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 97
+  fields:
+    name: "Nova Scotia Duck Tolling Retriever"
+    weight_min: 17.0
+    weight_max: 23.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 98
+  fields:
+    name: "Portuguese Water Dog"
+    weight_min: 16.0
+    weight_max: 27.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 99
+  fields:
+    name: "Irish Water Spaniel"
+    weight_min: 20.0
+    weight_max: 30.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 100
+  fields:
+    name: "Lagotto Romagnolo"
+    weight_min: 11.0
+    weight_max: 16.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 101
+  fields:
+    name: "American Cocker Spaniel"
+    weight_min: 11.0
+    weight_max: 14.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 102
+  fields:
+    name: "Clumber Spaniel"
+    weight_min: 25.0
+    weight_max: 38.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 103
+  fields:
+    name: "Field Spaniel"
+    weight_min: 16.0
+    weight_max: 25.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 104
+  fields:
+    name: "Sussex Spaniel"
+    weight_min: 16.0
+    weight_max: 20.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 105
+  fields:
+    name: "Welsh Springer Spaniel"
+    weight_min: 16.0
+    weight_max: 25.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 106
+  fields:
+    name: "English Springer Spaniel"
+    weight_min: 18.0
+    weight_max: 25.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 107
+  fields:
+    name: "Boykin Spaniel"
+    weight_min: 14.0
+    weight_max: 18.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 108
+  fields:
+    name: "Airedale Terrier"
+    weight_min: 19.0
+    weight_max: 29.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 109
+  fields:
+    name: "Irish Terrier"
+    weight_min: 11.0
+    weight_max: 12.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 110
+  fields:
+    name: "Welsh Terrier"
+    weight_min: 9.0
+    weight_max: 10.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 111
+  fields:
+    name: "Lakeland Terrier"
+    weight_min: 7.0
+    weight_max: 8.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 112
+  fields:
+    name: "Kerry Blue Terrier"
+    weight_min: 15.0
+    weight_max: 18.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 113
+  fields:
+    name: "Soft Coated Wheaten Terrier"
+    weight_min: 14.0
+    weight_max: 18.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 114
+  fields:
+    name: "Bedlington Terrier"
+    weight_min: 7.7
+    weight_max: 10.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 115
+  fields:
+    name: "Manchester Terrier"
+    weight_min: 5.4
+    weight_max: 10.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 116
+  fields:
+    name: "Smooth Fox Terrier"
+    weight_min: 7.0
+    weight_max: 8.5
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 117
+  fields:
+    name: "Wire Fox Terrier"
+    weight_min: 7.0
+    weight_max: 9.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 118
+  fields:
+    name: "Scottish Terrier"
+    weight_min: 8.0
+    weight_max: 10.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 119
+  fields:
+    name: "Cairn Terrier"
+    weight_min: 6.0
+    weight_max: 7.5
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 120
+  fields:
+    name: "West Highland White Terrier"
+    weight_min: 6.0
+    weight_max: 10.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 121
+  fields:
+    name: "Australian Terrier"
+    weight_min: 6.0
+    weight_max: 7.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 122
+  fields:
+    name: "Norfolk Terrier"
+    weight_min: 5.0
+    weight_max: 5.4
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 123
+  fields:
+    name: "Norwich Terrier"
+    weight_min: 5.0
+    weight_max: 5.4
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 124
+  fields:
+    name: "Skye Terrier"
+    weight_min: 11.5
+    weight_max: 18.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 125
+  fields:
+    name: "Sealyham Terrier"
+    weight_min: 8.0
+    weight_max: 9.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 126
+  fields:
+    name: "Dandie Dinmont Terrier"
+    weight_min: 8.0
+    weight_max: 11.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 127
+  fields:
+    name: "Dogue de Bordeaux"
+    weight_min: 54.0
+    weight_max: 65.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 128
+  fields:
+    name: "Perro de Presa Canario"
+    weight_min: 38.0
+    weight_max: 59.0
+    is_dangerous: true
+    is_hunting: false
+
+- model: base.breed
+  pk: 129
+  fields:
+    name: "Perro de Presa Mallorquin"
+    weight_min: 30.0
+    weight_max: 38.0
+    is_dangerous: true
+    is_hunting: false
+
+- model: base.breed
+  pk: 130
+  fields:
+    name: "Akbash Dog"
+    weight_min: 34.0
+    weight_max: 64.0
+    is_dangerous: true
+    is_hunting: false
+
+- model: base.breed
+  pk: 131
+  fields:
+    name: "Anatolian Shepherd Dog"
+    weight_min: 40.0
+    weight_max: 65.0
+    is_dangerous: true
+    is_hunting: false
+
+- model: base.breed
+  pk: 132
+  fields:
+    name: "Moscow Watchdog"
+    weight_min: 45.0
+    weight_max: 68.0
+    is_dangerous: true
+    is_hunting: false
+
+- model: base.breed
+  pk: 133
+  fields:
+    name: "Bichon Frise"
+    weight_min: 5.0
+    weight_max: 8.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 134
+  fields:
+    name: "Bolognese"
+    weight_min: 2.5
+    weight_max: 4.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 135
+  fields:
+    name: "Havanese"
+    weight_min: 4.5
+    weight_max: 7.3
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 136
+  fields:
+    name: "Coton de Tulear"
+    weight_min: 3.5
+    weight_max: 6.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 137
+  fields:
+    name: "Lhasa Apso"
+    weight_min: 5.4
+    weight_max: 8.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 138
+  fields:
+    name: "Tibetan Terrier"
+    weight_min: 8.0
+    weight_max: 14.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 139
+  fields:
+    name: "Tibetan Spaniel"
+    weight_min: 4.1
+    weight_max: 6.8
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 140
+  fields:
+    name: "Papillon"
+    weight_min: 3.2
+    weight_max: 4.5
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 141
+  fields:
+    name: "Pekingese"
+    weight_min: 3.2
+    weight_max: 6.4
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 142
+  fields:
+    name: "Japanese Chin"
+    weight_min: 1.8
+    weight_max: 3.2
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 143
+  fields:
+    name: "Chinese Crested"
+    weight_min: 3.2
+    weight_max: 5.4
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 144
+  fields:
+    name: "Schipperke"
+    weight_min: 3.0
+    weight_max: 9.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 145
+  fields:
+    name: "Keeshond"
+    weight_min: 14.0
+    weight_max: 18.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 146
+  fields:
+    name: "American Eskimo Dog"
+    weight_min: 8.0
+    weight_max: 16.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 147
+  fields:
+    name: "Finnish Spitz"
+    weight_min: 11.0
+    weight_max: 14.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 148
+  fields:
+    name: "Norwegian Elkhound"
+    weight_min: 22.0
+    weight_max: 25.0
+    is_dangerous: false
+    is_hunting: true
+
+- model: base.breed
+  pk: 149
+  fields:
+    name: "Swedish Vallhund"
+    weight_min: 9.0
+    weight_max: 14.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 150
+  fields:
+    name: "Polski Owczarek Nizinny"
+    weight_min: 14.0
+    weight_max: 22.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 151
+  fields:
+    name: "Standard Schnauzer"
+    weight_min: 14.0
+    weight_max: 20.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 152
+  fields:
+    name: "Affenpinscher"
+    weight_min: 3.0
+    weight_max: 6.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 153
+  fields:
+    name: "Miniature Pinscher"
+    weight_min: 3.5
+    weight_max: 5.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 154
+  fields:
+    name: "Brussels Griffon"
+    weight_min: 3.5
+    weight_max: 4.5
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 155
+  fields:
+    name: "Italian Greyhound"
+    weight_min: 3.6
+    weight_max: 5.0
+    is_dangerous: false
+    is_hunting: true
+
+
+# here goes mixed breeds
+
+- model: base.breed
+  pk: 156
+  fields:
+    name: "Mieszaniec / Kundelek (Mały)"
+    weight_min: 1.0
+    weight_max: 10.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 157
+  fields:
+    name: "Mieszaniec / Kundelek (Średni)"
+    weight_min: 10.1
+    weight_max: 25.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 158
+  fields:
+    name: "Mieszaniec / Kundelek (Duży)"
+    weight_min: 25.1
+    weight_max: 45.0
+    is_dangerous: false
+    is_hunting: false
+
+- model: base.breed
+  pk: 159
+  fields:
+    name: "Mieszaniec / Kundelek (Olbrzymi)"
+    weight_min: 45.1
+    weight_max: 90.0
+    is_dangerous: false
+    is_hunting: false
