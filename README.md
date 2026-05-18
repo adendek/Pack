@@ -1,11 +1,12 @@
-# NOGU
-![logo.png](docs%2Fimgs%2Flogo.png)
+# Pack 
 
-Here will go more detailed description of what we are trying to achieve.
+The social network app for dogs and dog owners. 
+
+![main_view.png](docs%2Fimgs%2Fmain_view.png)
 
 ## Documentation
 
-The project documentation is available [here](https://adendek.github.io/Nogu/).
+The project documentation is available [here](https://adendek.github.io/pack/).
 
 The documentation contribution guide is hosted [here](/docs/README.md).
 
@@ -74,111 +75,62 @@ python --version
 python -c " import torch; print('Dependencies OK')"
 ```
 
-## Testing
+## Local deployment
 
-### Running Tests
+To deploy the application locally (localhost), you need to clone the repository install all dependencies + stockbot.
 
-Tests must be run using `uv run` to ensure the correct environment:
+
+Then you need to run the following steps:
+
+1. Make [migrations](https://docs.djangoproject.com/en/4.2/topics/migrations/)
+```bash
+uv run python pack/manage.py makemigrations 
+```
+This is optional step. Usually, all migrations are done. However, to be on the safe side, just run it. 
+
+2. Migrate the database. 
 
 ```bash
-# Run unit tests (excludes E2E tests)
-uv run pytest -k "not e2e"
-
-# Run End-to-End (E2E) tests
-uv run pytest -k "e2e"
-
-# Run with coverage report
-uv run pytest --cov=nogu --cov-report=term-missing
-
-# Run with verbose output
-uv run pytest -v
-
-# Run specific test file
-uv run pytest tests/UT/test_orchestrator.py
-
-# Run tests with print statements visible
-uv run pytest -s
+uv run python pack/manage.py migrate 
 ```
-
-### Test Configuration
-
-The project uses `pytest` with the following configuration (from `pyproject.toml`):
-
-- **Coverage**: Enabled with XML and terminal reports
-- **JUnit XML**: Test results exported to `testresults.xml`
-- **Coverage Reports**: Generated in `coverage.xml`
-
-### Test Structure
-
-```
-tests/
-├── UT/              # Unit tests
-└── E2E/             # End-to-end tests
-```
-
-
-### Code Style
-
-The project follows these conventions:
-
-- **PEP 8**: Python style guide
-- **Type Hints**: Extensive use of type hints in function signatures
-- **Docstrings**: Google-style docstrings for public methods
-- **Ruff**: Code formatting and linting (configured in `pyproject.toml`)
-
-### Running Code Quality Checks
-
-Code quality checks are executed using `pre-commits`
+This command translates Models into db tables. 
+3. Create superuser 
 
 ```bash
- uv run  pre-commit run --all-file
+uv run python pack/manage.py createsuperuser
+```
+We need superuser to have access to admin panel - http://127.0.0.1:8000/admin
+
+4. Export initial db entries to database. 
+
+```bash 
+uv run python pack/manage.py loaddata base/fixtures/*.yaml 
 ```
 
-### Creating a Jupyter Kernel
+Those entries are saved as fixtures yaml files. 
 
-To create a Jupyter kernel for your project:
+6. Run server: 
 
 ```bash
-uv run ipython kernel install --user --env VIRTUAL_ENV $(pwd)/.venv --name=writeoffs
+uv run python pack/manage.py runserver
 ```
-This allows you to select the project-specific kernel in Jupyter notebooks.
 
-### Development Workflow
+If everything works fine, you should see the following message 
 
-1. **Create a feature branch**:
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
+```
+(base) gnnvb@Mac-C02FR5J4MD6R pack % uv run python pack/manage.py runserver       
+Settings file: pack.settings.dev_local_db
+Settings file: pack.settings.dev_local_db
+Watching for file changes with StatReloader
+Performing system checks...
 
-2. **Make changes** and test locally:
-   ```bash
-   uv run pytest
-   uv run ruff check oee/
-   ```
+System check identified no issues (0 silenced).
+May 18, 2026 - 15:56:42
+Django version 4.2.30, using settings 'pack.settings.dev_local_db'
+Starting development server at http://127.0.0.1:8000/
+Quit the server with CONTROL-C.
 
-3. **Commit changes** following [Conventional Commits](https://www.conventionalcommits.org/):
-   ```bash
-   git commit -m "feat: add new feature"
-   ```
+```
 
-4. **Push and create Pull Request**
+and the http://127.0.0.1:8000/ should be reachable. 
 
-### Project-Specific Conventions
-
-1. **Module Organization**: The project follows hexagonal architecture with core logic in `_src/` directory
-2. **Type Hints**: Extensive use of Python type hints throughout the codebase
-3. **Pydantic Models**: All API request/response models and internal data structures use Pydantic for validation
-4. **Logging**: Loguru is used for structured logging with appropriate log levels
-5. **Async Processing**: Long-running tasks are executed as background tasks to keep API responsive
-6. **Artifact Naming**: Artifacts use `.art` extension for pickled models and `.parquet` for data files
-
-
-## Additional Documentation
-### Project Documentation
-
-- [Project Documentation Index](./docs/index.md)
-- [Jupyter Notebooks for Analysis](./notebooks/)
-
----
-
-**Note**: This README provides essential information for getting started, running, and deploying the application. For detailed architectural information and in-depth analysis, refer to the documentation in the `docs/` directory.

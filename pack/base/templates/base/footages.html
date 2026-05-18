@@ -1,0 +1,58 @@
+{% extends 'main.html' %}
+{% load filters %}
+
+{% block content %}
+<div class="container">
+    <h1 class="display-4">Licensed videos</h1>
+    <p>
+        Licenses for these stock videos and images have already been purchased by Bayer,
+        therefore they can be reused without additional charges.
+    </p>
+    <div class="row">
+            <div class="card mb-4">
+                <div class="card-body">
+                        <div class="row row-cols-md-3">
+                        {% for footage in footages %}
+                        <div class="card">
+                            <div class="card-body">
+                                {% if footage.content_type == 2 %}
+                                    <img class="img-thumb" src="{{ footage.url }}" width="100%"/>
+                                {% else %}
+                                {% if not footage.thumbnail %}
+                                    <div class="video-preview">
+                                        <video class="movie-player" controls="" src="{{ footage_sas_urls|get_item:footage.id }}" width="100%" height="100%"></video>
+                                     </div>
+                                {% else %}
+                                    <div class="video-preview">
+                                        <video class="movie-player" controls="" poster="{{ footage.thumbnail }}" src="{{ footage.url }}" width="100%" height="100%"></video>
+                                    </div>
+                                {% endif %}
+                                {% endif %}
+
+                                <div class="text-info">
+                                    <div class="my-flex-outer">
+                                        <small style="color: white">Footage ID: {{footage.pk}}</small>
+                                        {% if footage.added_by %}
+                                            <small style="color: gray">Uploaded by: {{footage.added_by}}</small>
+                                        {% else %}
+                                            <small style="color: gray">Uploaded automatically</small>
+                                        {% endif %}
+                                    </div>
+                                    <div style="color: gray; font-size: 12px;">{{footage.title}}</div>
+                                </div>
+
+                            </div>
+                        </div>
+                        {% endfor %}
+                        </div>
+
+                </div>
+            </div>
+
+    </div>
+</div>
+
+
+{% endblock content %}
+
+

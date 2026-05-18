@@ -1,0 +1,267 @@
+{% extends 'main.html' %}
+{% load template_filters %}
+
+{% block content %}
+
+<div class="container">
+    <form id="video-selection-form" method="POST" action="">
+    <div class="row">
+        <div class="col-md-3">
+            <h3>Update query:</h3>
+                {% csrf_token %}
+                {{form.as_p}}
+                <button type="submit" class="btn btn-secondary" name="update-videos-btn" id="update-videos-btn">
+                    <span>Update Query</span>
+                </button>
+        </div>
+        <div class="col-md-9">
+            <h1 class="display-4">Select videos to be used for generating ads</h1>
+            {% csrf_token %}
+            <div id="spinner-box" class="text-center mt-3 not-visible">
+                <div class="spinner-border" role="status"></div><br>
+                <span>Your query has been submitted. Processing may take a few minutes...</span>
+            </div>
+            <div id="data-box" class="row">
+                <p style="color: gray">If you see a green background on a footage, that means it's already licensed
+                        by Bayer, therefore they can be reused without additional charges.</p>
+                <div class="row row-cols-md-2">
+                    <p style="color: gray">{{query|safe}}</p>
+                    <p class="align-end">
+                        <label for="sort-by">Sort by:</label>
+                        <select name="sort-by" id="sort-by" style="width:200px">
+                          <option value="total_score" selected>Total score</option>
+                          <option value="color_score">Color score</option>
+                          <option value="relevance_score">Relevance score</option>
+                        </select>
+                    </p>
+                </div>
+
+                {% for affinity in affinities %}
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h3 class="card-title">{{ affinity.affinity.name }}</h3>
+                        </div>
+                        <div class="card-body videos-container">
+                            {% if affinity.processedfootage_set.all %}
+                            <div class="row row-cols-md-3 total_score_div">
+                                {% for footage in affinity.processedfootage_set.all|dictsortreversed:"total_score" %}
+                                {% if footage.updated_query.pk == query_id or not footage.updated_query.pk and footage.footage.content_type == query.content_type %}
+                                {% if footage.footage.purchased %}
+                                    <div class="card purchased">
+                                {% else %}
+                                    <div class="card">
+                                {% endif %}
+                                    <div class="card-body">
+                                        <div class="form-check inline">
+                                            <input class="form-check-input" type="checkbox"
+                                                   name="selected_footage_{{footage.id}}" value="{{ footage.id }}">
+                                            <label class="form-check-label">Add to cart</label>
+                                        </div>
+                                        <div class="stock-label-div inline">
+                                            <h5>{{ stock_dict|get_item:footage.footage.source }}</h5>
+                                        </div>
+                                        <div class="video-preview">
+                                        {% if footage.footage.content_type == 2 %}
+                                            <img class="img-thumb" src="{{ footage.footage.url }}" width="100%"/>
+                                        {% else %}
+                                        {% if not footage.footage.thumbnail %}
+                                            <video class="movie-player" controls="" src="{{ footage_sas_urls|get_item:footage.footage.id }}" width="100%" height="100%"></video>
+                                        {% else %}
+                                            <video class="movie-player" controls="" poster="{{ footage.footage.thumbnail }}" src="{{ footage.footage.url }}" width="100%" height="100%"></video>
+                                        {% endif %}
+                                        {% endif %}
+                                        </div>
+                                        <div class="text-info">
+                                            <small>Total score: {{footage.total_score|floatformat:4}}</small>
+                                            <div style="color: gray; font-size: 12px;">{{footage.footage.title}}</div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                {% endif %}
+                                {% endfor %}
+                            </div>
+
+                            <div class="row row-cols-md-3 not-visible color_score_div">
+                                {% for footage in affinity.processedfootage_set.all|dictsortreversed:"color_score" %}
+                                {% if footage.updated_query.pk == query_id or not footage.updated_query.pk and footage.footage.content_type == query.content_type %}
+                                {% if footage.footage.purchased %}
+                                    <div class="card purchased">
+                                {% else %}
+                                    <div class="card">
+                                {% endif %}
+                                    <div class="card-body">
+                                        <div class="form-check inline">
+                                            <input class="form-check-input" type="checkbox"
+                                                   name="selected_footage_{{footage.id}}" value="{{ footage.id }}">
+                                            <label class="form-check-label">Add to cart</label>
+                                        </div>
+                                        <div class="stock-label-div inline">
+                                            <h5>{{ stock_dict|get_item:footage.footage.source }}</h5>
+                                        </div>
+                                        <div class="video-preview">
+                                        {% if footage.footage.content_type == 2 %}
+                                            <img class="img-thumb" src="{{ footage.footage.url }}" width="100%"/>
+                                        {% else %}
+                                        {% if not footage.footage.thumbnail %}
+                                            <video class="movie-player" controls="" src="{{ footage_sas_urls|get_item:footage.footage.id }}" width="100%" height="100%"></video>
+                                        {% else %}
+                                            <video class="movie-player" controls="" poster="{{ footage.footage.thumbnail }}" src="{{ footage.footage.url }}" width="100%" height="100%"></video>
+                                        {% endif %}
+                                        {% endif %}
+                                        </div>
+                                        <div class="text-info">
+                                            <small>Color score: {{footage.color_score|floatformat:4}}</small>
+                                            <div style="color: gray; font-size: 12px;">{{footage.footage.title}}</div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                {% endif %}
+                                {% endfor %}
+                            </div>
+
+                            <div class="row row-cols-md-3 not-visible relevance_score_div">
+                                {% for footage in affinity.processedfootage_set.all|dictsortreversed:"relevance_score" %}
+                                {% if footage.updated_query.pk == query_id or not footage.updated_query.pk and footage.footage.content_type == query.content_type %}
+                                {% if footage.footage.purchased %}
+                                    <div class="card purchased">
+                                {% else %}
+                                    <div class="card">
+                                {% endif %}
+                                    <div class="card-body">
+                                        <div class="form-check inline">
+                                            <input class="form-check-input" type="checkbox"
+                                                   name="selected_footage_{{footage.id}}" value="{{ footage.id }}">
+                                            <label class="form-check-label">Add to cart</label>
+                                        </div>
+                                        <div class="stock-label-div inline">
+                                            <h5>{{ stock_dict|get_item:footage.footage.source }}</h5>
+                                        </div>
+                                        <div class="video-preview">
+                                        {% if footage.footage.content_type == 2 %}
+                                            <img class="img-thumb" src="{{ footage.footage.url }}" width="100%"/>
+                                        {% else %}
+                                        {% if not footage.footage.thumbnail %}
+                                            <video class="movie-player" controls="" src="{{ footage_sas_urls|get_item:footage.footage.id }}" width="100%" height="100%"></video>
+                                        {% else %}
+                                            <video class="movie-player" controls="" poster="{{ footage.footage.thumbnail }}" src="{{ footage.footage.url }}" width="100%" height="100%"></video>
+                                        {% endif %}
+                                        {% endif %}
+                                        </div>
+                                        <div class="text-info">
+                                            <small>Relevance score: {{footage.relevance_score|floatformat:4}}</small>
+                                            <div style="color: gray; font-size: 12px;">{{footage.footage.title}}</div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                {% endif %}
+                                {% endfor %}
+                            </div>
+                            {% else %}
+                            <p>No videos found for `{{affinity.affinity.name}}` affinity.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            <div>
+            <button type="submit" class="btn btn-primary btn-next" name="go_to_cart" id="select-videos-btn">
+                <span id="btn-text">Go to cart</span>
+                <span id="btn-spinner" class="sr-only" role="status"
+                      aria-hidden="true"> </span>
+                <i class="bi-cart"></i>
+            </button>
+            <input type=button value="Go back" onClick="javascript:history.go(-1);">
+            </div>
+            </div>
+        </div>
+    </div>
+    </form>
+    <div class="progress bar-fixed">
+      <div class="progress-bar" role="progressbar" style="width: 25%">25%</div>
+    </div>
+</div>
+
+<script>
+    var sortBy = document.getElementById('sort-by');
+    sortBy.addEventListener('change', function () {
+        for (sortOption of sortBy.options) {
+            var sortDivs = document.getElementsByClassName(sortOption.value + '_div');
+            for (sortDiv of sortDivs) {
+                if (sortOption.selected) {
+                  sortDiv.style.display = "flex";
+                } else {
+                  sortDiv.style.display = "none";
+                }
+            }
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        var selectVideosBtn = document.getElementById('select-videos-btn');
+        var btnText = document.getElementById('btn-text');
+        var btnSpinner = document.getElementById('btn-spinner');
+        var videoSelectionForm = document.getElementById('video-selection-form');
+        const dataBox = document.getElementById('data-box');
+        const spinnerBox = document.getElementById('spinner-box');
+        dataBox.style.display = 'block';
+        spinnerBox.style.display = 'none';
+
+        videoSelectionForm.addEventListener('submit', function () {
+            btnSpinner.style.display = 'inline-block';
+            dataBox.style.display = 'none';
+            spinnerBox.style.display = 'block';
+        });
+
+        var nextBtn = document.getElementById("select-videos-btn");
+        nextBtn.addEventListener("click", function(event){
+            spinnerBox.children[2].textContent = 'Loading...';
+        });
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        var mediapool = document.getElementById('id_use_mediapool');
+        mediapool.parentNode.style.display = "none";
+
+        var shutterSelected = document.getElementById('id_use_shutterstock');
+        var shutterOptionDesc = document.getElementById('id_shutterstock_options')
+        var btGender = document.getElementById('id_gender');
+        var btEth = document.getElementById('id_ethnicity');
+        var btAge = document.getElementById('id_age');
+        var btNr = document.getElementById('id_number');
+
+        shutterOptionDesc.parentNode.style.display = 'block';
+        shutterOptionDesc.style.display = "none";
+
+        shutterSelected.addEventListener('change', function () {
+            if (this.checked) {
+                shutterOptionDesc.parentNode.style.display = 'block';
+                shutterOptionDesc.style.display = "none"
+                btGender.parentNode.style.display = 'block';
+                btEth.parentNode.style.display = 'block';
+                btAge.parentNode.style.display = 'block';
+                btNr.parentNode.style.display = 'block';
+            } else {
+                shutterOptionDesc.parentNode.style.display = 'none';
+                btGender.parentNode.style.display = 'none';
+                btEth.parentNode.style.display = 'none';
+                btAge.parentNode.style.display = 'none';
+                btNr.parentNode.style.display = 'none';
+            }
+        });
+    });
+    // Refresh the page after going back
+    window.addEventListener("pageshow", function (event) {
+      var historyTraversal = event.persisted ||
+                             ( typeof window.performance != "undefined" &&
+                                  window.performance.navigation.type === 2 );
+      if ( historyTraversal ) {
+        window.location.reload();
+      }
+    });
+    var videos = document.getElementsByClassName("movie-player");
+    for(var i = 0; i < videos.length; i++){
+        videos[i].addEventListener('error', function(event) {
+        this.poster = "";
+    }, true);
+    };
+</script>
+{% endblock content %}

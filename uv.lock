@@ -88,6 +88,15 @@ wheels = [
 ]
 
 [[package]]
+name = "asgiref"
+version = "3.11.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/63/40/f03da1264ae8f7cfdbf9146542e5e7e8100a4c66ab48e791df9a03d3f6c0/asgiref-3.11.1.tar.gz", hash = "sha256:5f184dc43b7e763efe848065441eac62229c9f7b0475f41f80e207a114eda4ce", size = 38550 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/5c/0a/a72d10ed65068e115044937873362e6e32fab1b7dce0046aeb224682c989/asgiref-3.11.1-py3-none-any.whl", hash = "sha256:e8667a091e69529631969fd45dc268fa79b99c92c5fcdda727757e52146ec133", size = 24345 },
+]
+
+[[package]]
 name = "asttokens"
 version = "3.0.1"
 source = { registry = "https://pypi.org/simple" }
@@ -382,6 +391,68 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/96/8e/709914eb2b5749865801041647dc7f4e6d00b549cfe88b65ca192995f07c/distlib-0.4.0.tar.gz", hash = "sha256:feec40075be03a04501a973d81f633735b4b69f98b05450592310c0f401a4e0d", size = 614605 }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/33/6b/e0547afaf41bf2c42e52430072fa5658766e3d65bd4b03a563d1b6336f57/distlib-0.4.0-py2.py3-none-any.whl", hash = "sha256:9659f7d87e46584a30b5780e43ac7a2143098441670ff0a49d5f9034c54a6c16", size = 469047 },
+]
+
+[[package]]
+name = "django"
+version = "4.2.30"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "asgiref" },
+    { name = "sqlparse" },
+    { name = "tzdata", marker = "sys_platform == 'win32'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/11/b5/f1a53dc68da6429d6e0345bb848161e2381a2e9f02700148911e8582c2b3/django-4.2.30.tar.gz", hash = "sha256:4ebc7a434e3819db6cf4b399fb5b3f536310a30e8486f08b66886840be84b37c", size = 10468707 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/39/b7/a7c96f239cf91313a6589233fed55111c7063b26683b226802732c455dbc/django-4.2.30-py3-none-any.whl", hash = "sha256:4d07aaf1c62f9984842b67c2874ebbf7056a17be253860299b93ae1881faad65", size = 7997231 },
+]
+
+[[package]]
+name = "django-bootstrap-icons"
+version = "0.8.7"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "defusedxml" },
+    { name = "django" },
+    { name = "requests" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/08/b2/986a7943973c5ec9b36a75e60d185aa93c123025f852343eb5f630ec745b/django-bootstrap-icons-0.8.7.tar.gz", hash = "sha256:d4367bfd38f2605817284e365922c295267225c07a57596e4c66d7dd19a5700a", size = 8294 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e6/5a/d86a0f62e36e81e28d217261a6ca47835cb1b603709032e48ff491671168/django_bootstrap_icons-0.8.7-py3-none-any.whl", hash = "sha256:40ec283487033aadccbb69b733d5d5d6fdc5117b302580659b2d2535304ddfef", size = 7878 },
+]
+
+[[package]]
+name = "django-jsonfield"
+version = "1.4.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "django" },
+    { name = "six" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ec/34/73e980f5f5b1f240e0cbc81298728cae0a8e5dcd0967550b0e3fea4a7647/django-jsonfield-1.4.1.tar.gz", hash = "sha256:f789a0ea1f80b48aff7d6c36dd356ce125dbf1b7cd97a82d315607ac758f50ff", size = 13565 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/67/4c/1f1160f4b080c0fbb038c72b1f454003c331f30065396941efd93f652444/django_jsonfield-1.4.1-py2.py3-none-any.whl", hash = "sha256:ccb2fe623e1bf7799e49c593b0a89a85084ef8d3debbf26d92a54e27b5305d72", size = 14650 },
+]
+
+[[package]]
+name = "django-ratelimit"
+version = "4.0.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/4b/9c/b33cd585e1e4352c2f12d18cf099b18de4df5d26fb015127438300795da2/django-ratelimit-4.0.0.tar.gz", hash = "sha256:19cba9e8101277f28c7a974c54c997067341ab30175431d3739e8ffb63cdd2b2", size = 11465 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/03/54/0501698e9d4f5205213eff5290b489912b149ce2dde7b250ab000c08f81a/django_ratelimit-4.0.0-py2.py3-none-any.whl", hash = "sha256:a610b5fd052c843a589084f6934bc6d827ec6242d5965110ebd436ca5a59ef39", size = 11549 },
+]
+
+[[package]]
+name = "django-storages"
+version = "1.14.6"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "django" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ff/d6/2e50e378fff0408d558f36c4acffc090f9a641fd6e084af9e54d45307efa/django_storages-1.14.6.tar.gz", hash = "sha256:7a25ce8f4214f69ac9c7ce87e2603887f7ae99326c316bc8d2d75375e09341c9", size = 87587 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/1f/21/3cedee63417bc5553eed0c204be478071c9ab208e5e259e97287590194f1/django_storages-1.14.6-py3-none-any.whl", hash = "sha256:11b7b6200e1cb5ffcd9962bd3673a39c7d6a6109e8096f0e03d46fab3d3aabd9", size = 33095 },
 ]
 
 [[package]]
@@ -1212,6 +1283,20 @@ wheels = [
 ]
 
 [[package]]
+name = "mssql-django"
+version = "1.7.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "django" },
+    { name = "pyodbc" },
+    { name = "pytz" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/cd/58/cdc1ee7f30f599c9194e88370c674298a671428d9a6c64deded62025a7d8/mssql_django-1.7.1.tar.gz", hash = "sha256:84be198da4bc50490fc91a3f86794044c06e6295daf6cae7e16d5e9b3b5246c8", size = 71601 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a2/a8/d847104187f4ff44c6cb6ed2b4879a9360c5cc5a52f3f5e2c8d1a695fd37/mssql_django-1.7.1-py3-none-any.whl", hash = "sha256:59958d118a195bad487cc983998b12649274ef6a950529a9a40f229500baf1ef", size = 73830 },
+]
+
+[[package]]
 name = "nbclient"
 version = "0.10.4"
 source = { registry = "https://pypi.org/simple" }
@@ -1285,79 +1370,6 @@ wheels = [
 ]
 
 [[package]]
-name = "nogu"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "dataclasses" },
-    { name = "dbapi" },
-    { name = "dicttoxml" },
-    { name = "fastapi" },
-    { name = "graphviz" },
-    { name = "hdbcli" },
-    { name = "joblib" },
-    { name = "jupyter" },
-    { name = "loguru" },
-    { name = "matplotlib" },
-    { name = "mkdocs" },
-    { name = "mkdocs-git-revision-date-localized-plugin" },
-    { name = "mkdocs-material" },
-    { name = "numpy" },
-    { name = "openpyxl" },
-    { name = "pandas" },
-    { name = "parameterized" },
-    { name = "pydantic" },
-    { name = "pytest" },
-    { name = "pytest-cov" },
-    { name = "pytest-mock" },
-    { name = "scikit-learn" },
-    { name = "scipy" },
-    { name = "testcontainers" },
-    { name = "xmltodict" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "pre-commit" },
-    { name = "ruff" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "dataclasses", specifier = ">=0.6,<1.0" },
-    { name = "dbapi", specifier = ">=0.0.13" },
-    { name = "dicttoxml", specifier = "==1.7.16" },
-    { name = "fastapi", specifier = ">=0.116.1" },
-    { name = "graphviz", specifier = ">=0.20.3" },
-    { name = "hdbcli", specifier = ">=2.23.27" },
-    { name = "joblib", specifier = ">=1.4.2" },
-    { name = "jupyter", specifier = "==1.0.0" },
-    { name = "loguru", specifier = "==0.6.0" },
-    { name = "matplotlib", specifier = "==3.8.2" },
-    { name = "mkdocs", specifier = ">=1.6.1" },
-    { name = "mkdocs-git-revision-date-localized-plugin", specifier = "==1.1" },
-    { name = "mkdocs-material", specifier = "==9.7.1" },
-    { name = "numpy", specifier = "~=1.26" },
-    { name = "openpyxl", specifier = ">=3.1.5" },
-    { name = "pandas", specifier = "~=2.3" },
-    { name = "parameterized", specifier = ">=0.8.1,<0.9.0" },
-    { name = "pydantic", specifier = "==2.7.2" },
-    { name = "pytest", specifier = ">=7.0" },
-    { name = "pytest-cov", specifier = "==4.0.0" },
-    { name = "pytest-mock", specifier = ">=3.6.1" },
-    { name = "scikit-learn", specifier = "==1.3.1" },
-    { name = "scipy", specifier = "==1.16.0" },
-    { name = "testcontainers", specifier = ">=4.12.0" },
-    { name = "xmltodict", specifier = "==0.14.2" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pre-commit", specifier = ">=4.5.1" },
-    { name = "ruff", specifier = ">=0.15.8" },
-]
-
-[[package]]
 name = "notebook"
 version = "7.5.5"
 source = { registry = "https://pypi.org/simple" }
@@ -1411,6 +1423,93 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/3d/f9/88d94a75de065ea32619465d2f77b29a0469500e99012523b91cc4141cd1/openpyxl-3.1.5.tar.gz", hash = "sha256:cf0e3cf56142039133628b5acffe8ef0c12bc902d2aadd3e0fe5878dc08d1050", size = 186464 }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c0/da/977ded879c29cbd04de313843e76868e6e13408a94ed6b987245dc7c8506/openpyxl-3.1.5-py2.py3-none-any.whl", hash = "sha256:5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2", size = 250910 },
+]
+
+[[package]]
+name = "pack"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "dataclasses" },
+    { name = "dbapi" },
+    { name = "dicttoxml" },
+    { name = "django" },
+    { name = "django-bootstrap-icons" },
+    { name = "django-jsonfield" },
+    { name = "django-ratelimit" },
+    { name = "django-storages" },
+    { name = "fastapi" },
+    { name = "graphviz" },
+    { name = "hdbcli" },
+    { name = "joblib" },
+    { name = "jupyter" },
+    { name = "loguru" },
+    { name = "matplotlib" },
+    { name = "mkdocs" },
+    { name = "mkdocs-git-revision-date-localized-plugin" },
+    { name = "mkdocs-material" },
+    { name = "mssql-django" },
+    { name = "numpy" },
+    { name = "openpyxl" },
+    { name = "pandas" },
+    { name = "parameterized" },
+    { name = "pydantic" },
+    { name = "pydictobject" },
+    { name = "pytest" },
+    { name = "pytest-cov" },
+    { name = "pytest-mock" },
+    { name = "scikit-learn" },
+    { name = "scipy" },
+    { name = "testcontainers" },
+    { name = "xmltodict" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "pre-commit" },
+    { name = "ruff" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "dataclasses", specifier = ">=0.6,<1.0" },
+    { name = "dbapi", specifier = ">=0.0.13" },
+    { name = "dicttoxml", specifier = "==1.7.16" },
+    { name = "django", specifier = "~=4.2.1" },
+    { name = "django-bootstrap-icons", specifier = "~=0.8.3" },
+    { name = "django-jsonfield", specifier = "~=1.4.1" },
+    { name = "django-ratelimit", specifier = "~=4.0.0" },
+    { name = "django-storages", specifier = "~=1.14.2" },
+    { name = "fastapi", specifier = ">=0.116.1" },
+    { name = "graphviz", specifier = ">=0.20.3" },
+    { name = "hdbcli", specifier = ">=2.23.27" },
+    { name = "joblib", specifier = ">=1.4.2" },
+    { name = "jupyter", specifier = "==1.0.0" },
+    { name = "loguru", specifier = "==0.6.0" },
+    { name = "matplotlib", specifier = "==3.8.2" },
+    { name = "mkdocs", specifier = ">=1.6.1" },
+    { name = "mkdocs-git-revision-date-localized-plugin", specifier = "==1.1" },
+    { name = "mkdocs-material", specifier = "==9.7.1" },
+    { name = "mssql-django", specifier = "~=1.3" },
+    { name = "numpy", specifier = "~=1.26" },
+    { name = "openpyxl", specifier = ">=3.1.5" },
+    { name = "pandas", specifier = "~=2.3" },
+    { name = "parameterized", specifier = ">=0.8.1,<0.9.0" },
+    { name = "pydantic", specifier = "==2.7.2" },
+    { name = "pydictobject", specifier = "~=1.5" },
+    { name = "pytest", specifier = ">=7.0" },
+    { name = "pytest-cov", specifier = "==4.0.0" },
+    { name = "pytest-mock", specifier = ">=3.6.1" },
+    { name = "scikit-learn", specifier = "==1.3.1" },
+    { name = "scipy", specifier = "==1.16.0" },
+    { name = "testcontainers", specifier = ">=4.12.0" },
+    { name = "xmltodict", specifier = "==0.14.2" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pre-commit", specifier = ">=4.5.1" },
+    { name = "ruff", specifier = ">=0.15.8" },
 ]
 
 [[package]]
@@ -1656,6 +1755,12 @@ wheels = [
 ]
 
 [[package]]
+name = "pydictobject"
+version = "1.5"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/21/6c/8ed91d271ab905742e34e6761c3806fc0118cd5d61679313072d208d9971/pydictobject-1.5.tar.gz", hash = "sha256:bc0a0fb43f207ddfe31881fd0e6fd68304b1a3f4acfd7aaa461244b50f686b73", size = 5654 }
+
+[[package]]
 name = "pygments"
 version = "2.20.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1675,6 +1780,23 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/df/08/f1c908c581fd11913da4711ea7ba32c0eee40b0190000996bb863b0c9349/pymdown_extensions-10.21.2.tar.gz", hash = "sha256:c3f55a5b8a1d0edf6699e35dcbea71d978d34ff3fa79f3d807b8a5b3fa90fbdc", size = 853922 }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/f7/27/a2fc51a4a122dfd1015e921ae9d22fee3d20b0b8080d9a704578bf9deece/pymdown_extensions-10.21.2-py3-none-any.whl", hash = "sha256:5c0fd2a2bea14eb39af8ff284f1066d898ab2187d81b889b75d46d4348c01638", size = 268901 },
+]
+
+[[package]]
+name = "pyodbc"
+version = "5.3.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/8f/85/44b10070a769a56bd910009bb185c0c0a82daff8d567cd1a116d7d730c7d/pyodbc-5.3.0.tar.gz", hash = "sha256:2fe0e063d8fb66efd0ac6dc39236c4de1a45f17c33eaded0d553d21c199f4d05", size = 121770 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f5/0c/7ecf8077f4b932a5d25896699ff5c394ffc2a880a9c2c284d6a3e6ea5949/pyodbc-5.3.0-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:5ebf6b5d989395efe722b02b010cb9815698a4d681921bf5db1c0e1195ac1bde", size = 72994 },
+    { url = "https://files.pythonhosted.org/packages/03/78/9fbde156055d88c1ef3487534281a5b1479ee7a2f958a7e90714968749ac/pyodbc-5.3.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:197bb6ddafe356a916b8ee1b8752009057fce58e216e887e2174b24c7ab99269", size = 72535 },
+    { url = "https://files.pythonhosted.org/packages/9f/f9/8c106dcd6946e95fee0da0f1ba58cd90eb872eebe8968996a2ea1f7ac3c1/pyodbc-5.3.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:c6ccb5315ec9e081f5cbd66f36acbc820ad172b8fa3736cf7f993cdf69bd8a96", size = 333565 },
+    { url = "https://files.pythonhosted.org/packages/4b/30/2c70f47a76a4fafa308d148f786aeb35a4d67a01d41002f1065b465d9994/pyodbc-5.3.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:5dd3d5e469f89a3112cf8b0658c43108a4712fad65e576071e4dd44d2bd763c7", size = 340283 },
+    { url = "https://files.pythonhosted.org/packages/7d/b2/0631d84731606bfe40d3b03a436b80cbd16b63b022c7b13444fb30761ca8/pyodbc-5.3.0-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:b180bc5e49b74fd40a24ef5b0fe143d0c234ac1506febe810d7434bf47cb925b", size = 1302767 },
+    { url = "https://files.pythonhosted.org/packages/74/b9/707c5314cca9401081b3757301241c167a94ba91b4bd55c8fa591bf35a4a/pyodbc-5.3.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:e3c39de3005fff3ae79246f952720d44affc6756b4b85398da4c5ea76bf8f506", size = 1361251 },
+    { url = "https://files.pythonhosted.org/packages/97/7c/893036c8b0c8d359082a56efdaa64358a38dda993124162c3faa35d1924d/pyodbc-5.3.0-cp312-cp312-win32.whl", hash = "sha256:d32c3259762bef440707098010035bbc83d1c73d81a434018ab8c688158bd3bb", size = 63413 },
+    { url = "https://files.pythonhosted.org/packages/c0/70/5e61b216cc13c7f833ef87f4cdeab253a7873f8709253f5076e9bb16c1b3/pyodbc-5.3.0-cp312-cp312-win_amd64.whl", hash = "sha256:fe77eb9dcca5fc1300c9121f81040cc9011d28cff383e2c35416e9ec06d4bc95", size = 70133 },
+    { url = "https://files.pythonhosted.org/packages/aa/85/e7d0629c9714a85eb4f85d21602ce6d8a1ec0f313fde8017990cf913e3b4/pyodbc-5.3.0-cp312-cp312-win_arm64.whl", hash = "sha256:afe7c4ac555a8d10a36234788fc6cfc22a86ce37fc5ba88a1f75b3e6696665dc", size = 64700 },
 ]
 
 [[package]]
@@ -2073,6 +2195,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/7b/ae/2d9c981590ed9999a0d91755b47fc74f74de286b0f5cee14c9269041e6c4/soupsieve-2.8.3.tar.gz", hash = "sha256:3267f1eeea4251fb42728b6dfb746edc9acaffc4a45b27e19450b676586e8349", size = 118627 }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/46/2c/1462b1d0a634697ae9e55b3cecdcb64788e8b7d63f54d923fcd0bb140aed/soupsieve-2.8.3-py3-none-any.whl", hash = "sha256:ed64f2ba4eebeab06cc4962affce381647455978ffc1e36bb79a545b91f45a95", size = 37016 },
+]
+
+[[package]]
+name = "sqlparse"
+version = "0.5.5"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/90/76/437d71068094df0726366574cf3432a4ed754217b436eb7429415cf2d480/sqlparse-0.5.5.tar.gz", hash = "sha256:e20d4a9b0b8585fdf63b10d30066c7c94c5d7a7ec47c889a2d83a3caa93ff28e", size = 120815 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/49/4b/359f28a903c13438ef59ebeee215fb25da53066db67b305c125f1c6d2a25/sqlparse-0.5.5-py3-none-any.whl", hash = "sha256:12a08b3bf3eec877c519589833aed092e2444e68240a3577e8e26148acc7b1ba", size = 46138 },
 ]
 
 [[package]]

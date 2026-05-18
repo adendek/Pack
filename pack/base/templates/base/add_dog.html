@@ -1,0 +1,43 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<div style="display: flex; justify-content: center; align-items: center; padding: 40px 20px; min-height: 70vh;">
+
+    <div class="add-dog-card" style="width: 100%; max-width: 450px; background-color: rgba(255, 255, 255, 0.05); border: 1px solid #333; border-radius: 12px; padding: 35px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+
+        <h2 style="margin-bottom: 10px; font-weight: bold; display: flex; align-items: center; gap: 10px; color: #fff;">
+            <span>🐾</span> Dodaj nowego psa
+        </h2>
+        <p style="color: #888; font-size: 0.95rem; margin-bottom: 25px;">Wprowadź podstawowe informacje o swoim pupilu, aby dołączyć go do Watahy.</p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <!-- Loop through form fields individually for pristine custom rendering -->
+            {% for field in form %}
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; font-weight: bold; color: #ccc; margin-bottom: 6px; font-size: 0.9rem;">
+                        {{ field.label }}
+                    </label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <small style="color: #cc3636; display: block; margin-top: -10px; margin-bottom: 10px;">{{ field.errors.0 }}</small>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <!-- Actions buttons -->
+            <div style="display: flex; gap: 15px; margin-top: 25px;">
+                <a href="{% url 'home' %}" style="flex: 1; text-align: center; padding: 12px; border: 1px solid #444; color: #aaa; text-decoration: none; border-radius: 6px; font-weight: bold; transition: background 0.2s;">
+                    Anuluj
+                </a>
+                <button type="submit" style="flex: 2; padding: 12px; background-color: #cc3636; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.2s;">
+                    Zapisz psa
+                </button>
+            </div>
+        </form>
+
+    </div>
+
+</div>
+{% endblock %}

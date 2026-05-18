@@ -1,0 +1,94 @@
+{% extends 'main.html' %}
+{% load filters %}
+
+{% block content %}
+<div class="container">
+    <h1 class="display-4">Your uploaded videos</h1>
+    <h2>Footages</h2>
+    <div class="row">
+        <div class="card mb-4">
+            <div class="card-body videos-container">
+                <div class="row row-cols-md-3">
+                {% for footage in user.footage_set.all %}
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="buttons-div font20">
+                                <a href="{%url 'footage-edit' footage.id %}"><i class="bi bi-pencil-square edit"></i> </a>
+                                <a href="{%url 'footage-delete' footage.id %}"><i class="bi bi-trash delete"></i> </a>
+                            </div>
+                            <div class="video-preview">
+                                <video class="movie-player" controls="" src="{{ footage_sas_urls|get_item:footage.id }}" width="100%" height="100%"></video>
+                            </div>
+                            <div>
+                                <div class="my-flex-outer">
+                                    {% if footage.reusable %}
+                                        <small>Reusable</small>
+                                    {% else %}
+                                        <small>Non reusable</small>
+                                    {% endif %}
+                                    <small style="color: gray">Footage ID: {{footage.pk}}</small>
+                                </div>
+                                <small>License end: <span style="color: gray">
+                                    {% if footage.license_end %}
+                                        {{footage.license_end|date}}
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </span></small><br>
+                                <small>Description: <span style="color: gray">{{footage.title}}</span></small>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2>Templates</h2>
+    <div class="row">
+        <div class="card mb-4">
+            <div class="card-body videos-container">
+                <div class="row row-cols-md-3">
+                    {% for template in user.templatefile_set.all %}
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="buttons-div font20">
+                                <a href="{%url 'template-edit' template.id %}"><i class="bi bi-pencil-square edit"></i> </a>
+                                <a href="{%url 'template-delete' template.id %}"><i class="bi bi-trash delete"></i> </a>
+                            </div>
+                            <div class="video-preview">
+                                <video class="movie-player" controls="" src="{{ template_sas_urls|get_item:template.id }}" width="100%" height="100%"></video>
+                            </div>
+
+                            <div>
+                                <div class="my-flex-outer">
+                                    {% if template.reusable %}
+                                        <small>Reusable</small>
+                                    {% else %}
+                                        <small>Non reusable</small>
+                                    {% endif %}
+                                    <small style="color: gray">Template ID: {{template.pk}}</small>
+                                </div>
+                                <small>License end: <span style="color: gray">
+                                    {% if template.license_end %}
+                                        {{template.license_end|date}}
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </span></small><br>
+                            </div>
+
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock content %}
+
+

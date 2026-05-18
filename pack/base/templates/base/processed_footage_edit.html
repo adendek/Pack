@@ -1,0 +1,30 @@
+{%extends 'main.html'%}
+
+{%block content%}
+<form method="post">
+    {% csrf_token %}
+    <h2>Change affinity assignment</h2>
+    <div style="margin-top:2em; margin-bottom:2em; ">
+    <div class="video-preview">
+        <video class="movie-player" controls="" src="{{ footage_url }}" width="500px" onerror="this.remove()"></video>
+    </div>
+    <p class="font20">
+        <label for="select-affinity">Affinity:</label>
+        <select name="select-affinity" id="select-affinity">
+        {% for affinity in affinities %}
+            {% if affinity.id == selected_affinity.id %}
+                <option value={{affinity.id}} selected>{{affinity.affinity.name}}</option>
+            {% else %}
+                <option value={{affinity.id}}>{{affinity.affinity.name}}</option>
+            {% endif %}
+        {% endfor %}
+        </select>
+    </p>
+    </div>
+    <p class="form-buttons">
+        <input type="submit" class="btn outlined" name="cancel-btn" value="Cancel">
+        <input type="submit" class="btn btn-primary" name="save-btn" value="Save">
+    </p>
+</form>
+
+{%endblock content%}

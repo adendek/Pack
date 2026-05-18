@@ -1,0 +1,150 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<div class="container">
+    <h1 class="display-4">Upload purchased stock videos</h1>
+    <div id="data-box">
+    {{new_footages}}<br>
+    {{reuploaded}}
+    <form id="video-upload-form" method="POST" action="" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <button class="btn btn-secondary btn-header" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="false" aria-controls="collapse1">
+            <h4>Load Shutterstock videos automatically</h4>
+            <h4><i class="bi-chevron-down"></i></h4>
+        </button>
+        <div class="collapse collapse-box" id="collapse1">
+          <div style="width: 100%">
+            <p style="color:gray; margin:1em;">
+                We will scan Shutterstock for any videos recently licensed by Bayer employees.
+                If the videos you have licensed are not yet available, you can add them manually.
+            </p>
+            <div class="flex-center">
+            <button type="submit" class="btn btn-primary" style="margin: 1em 1em 3em; font-size: 18px;"
+                    id="update-videos-new" name="update-videos-new">
+                <i class="bi-box-arrow-down"></i>
+                <span>Load new videos</span>
+            </button>
+            </div>
+            <div>
+                <span style="color:gray; margin-left:1em">
+                    More time-consuming option - load all licensed videos that have not yet been downloaded:
+                </span>
+                <button type="submit" class="btn btn-secondary" id="update-videos-all" name="update-videos-all"
+                        style="margin: 1em">
+                    <i class="bi-arrow-clockwise"></i>
+                    <span>Update all licensed videos</span>
+                </button><br>
+            </div>
+          </div>
+        </div>
+
+
+        <button class="btn btn-secondary btn-header" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapse2">
+            <h4>Upload Shutterstock videos manually</h4>
+            <h4><i class="bi-chevron-down"></i></h4>
+        </button>
+        <div class="collapse collapse-box" id="collapse2">
+          <div style="width: 100%">
+            <p style="color:gray; margin:1em;">
+                Each filename should contain ID of the stock video, e.g. <em>shutterstock_1072966175.mp4</em>.
+            </p>
+            <div class="flex-center">
+            <div class="upload-box flex-center" style="margin:3em">
+                <span>
+                  <i class="bi-upload flex-center" style="font-size:50px"></i><br>
+                  <span id="files-text" style="font-size:18px" class="flex-center">Click to select files</span>
+                </span>
+                <input type="file" id="footages" name="footages" class="file-upload"
+                       multiple accept="video/*">
+            </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-next" id="update-videos-manually" name="update-videos-manually"
+                    style="margin-bottom:1em; margin-right:2em;">
+                <span>Save</span>
+            </button>
+          </div>
+        </div>
+
+
+        <button class="btn btn-secondary btn-header" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="false" aria-controls="collapse3">
+            <h4>Upload other videos manually</h4>
+            <h4><i class="bi-chevron-down"></i></h4>
+        </button>
+        <div class="collapse collapse-box" id="collapse3">
+          <div class="row" style="width: 100%">
+              <div class="col-md-6">
+                  <p style="margin-left: 2em; margin-top: 2em;">Upload video:
+                      <input type="file" id="new_footage" name="new_footage" accept="video/*">
+                  </p>
+                  <p style="margin-left: 2em">Source: {{ form.source }}</p>
+                  <p style="margin-left: 2em">
+                      Expiration date of the video license (if applicable): {{ form.license_end }}
+                  </p>
+                  <p style="margin-left: 2em; color:gray; font-size:14px;">
+                      {{ form.reusable }} Make the video available for all WallE users.
+                  </p>
+              </div>
+
+              <div class="col-md-6">
+                  <p style="margin: 2em">Description of the video:<br>{{ form.title }}</p>
+              </div>
+          </div>
+          <div style="display: flex; align-items: flex-end;">
+          <button type="submit" class="btn btn-primary" id="update-videos-other" name="update-videos-other"
+                  style="margin-bottom:1em; margin-right:2em;">
+              <span>Save</span>
+          </button>
+          </div>
+
+        </div>
+    </form>
+    </div>
+    <div id="spinner-box" class="text-center mt-3 not-visible">
+        <div class="spinner-border" role="status"></div><br>
+        Loading...
+    </div>
+</div>
+
+<script>
+    const uploadField = document.getElementById("footages");
+    const filesText = document.getElementById('files-text');
+    uploadField.addEventListener("change", handleFiles, false);
+    uploadField.addEventListener("change", checkSize, false);
+    function handleFiles() {
+        const fileCount = this.files.length;
+        if (fileCount==1) {
+            filesText.textContent = '1 file selected';
+        }
+        else {
+            filesText.textContent = fileCount + ' files selected';
+        }
+    }
+    function checkSize() {
+        const fileCount = this.files.length;
+        for(var i = 0; i < this.files.length; i++){
+            if(this.files[i].size > 250 * 1024 * 1024) {
+               alert(`The file ${this.files[i].name} you are trying to upload is too large (${(this.files[i].size/(1024*1024)).toFixed(2)} MB). The maximum file size allowed is 250MB. For assistance with larger files, please contact the support team at walle@bayer.com.`);
+               this.value = "";
+               filesText.textContent = 'Click to select files';
+            }
+        }
+    }
+    const manualUploadField = document.getElementById("new_footage");
+    manualUploadField.onchange = function() {
+        if(this.files[0].size > 250 * 1024 * 1024) {
+           alert(`The file ${this.files[0].name} you are trying to upload is too large (${(this.files[0].size/(1024*1024)).toFixed(2)} MB). The maximum file size allowed is 250MB. For assistance with larger files, please contact the support team at walle@bayer.com.`);
+           this.value = "";
+        }
+    };
+
+    const spinnerBox = document.getElementById('spinner-box');
+    const dataBox = document.getElementById('data-box');
+    var form = document.getElementById('video-upload-form');
+
+    form.addEventListener('submit', function(evt) {
+        spinnerBox.style.display = 'block';
+        dataBox.style.display = 'none';
+    });
+</script>
+{% endblock content %}

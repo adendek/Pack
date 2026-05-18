@@ -1,0 +1,94 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<div class="container">
+    <div id="data-box">
+    <h1 class="display-4">Select Affinities Best Matching Your Query</h1>
+    <p style="color: gray">Our language model has calculated the similarity of your campaign description to the available affinities.
+        Select the ones you like and rank them in order of most fitting (priority=1) to least fitting (priority=5).
+        Keep in mind that selecting a large number of affinities will <b class="light-gray">significantly increase the waiting time</b>.
+    </p>
+    <p>Brand: {{ query.brand }} <br> Description: {{ query.description }}</p>
+
+    <hr>
+
+    <form id="affinity-selection-form" method="POST" action="">
+        <table class="table table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>Affinity</th>
+                    <th style="position: relative;">Select
+                        <span class="hovertext"
+                              data-hover="Select between 1 and 7 affinities that best match your description.">
+                          <i class="bi-question-circle font20 mx-1"></i>
+                        </span>
+                    </th>
+                    <th style="position: relative;">Priority
+                        <span class="hovertext"
+                              data-hover="How well does the affinity match your campaign description? Priority=1 is the highest (best match), 5 is the lowest.">
+                          <i class="bi-question-circle font20 mx-1"></i>
+                        </span>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for processed_affinity in affinities %}
+                <tr>
+                    <td>{{ processed_affinity.affinity.name }}</td>
+                    <td>
+                        <input type="checkbox" name="selected_affinity_{{ processed_affinity.id }}" />
+                    </td>
+                    <td>
+                        <input type="number" name="priority_{{ processed_affinity.id }}" min="0" max="5"
+                            value="{{ processed_affinity.priority }}" class="form-control" />
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% csrf_token %}
+        {{ form.as_p }}
+    <button type="submit" class="btn btn-primary btn-next" id="select-affinities-btn">
+            <span id="btn-text">Select Affinities</span>
+        </button>
+    </form>
+    <input type=button value="Go back" onClick="javascript:history.go(-1)">
+    <div class="progress bar-fixed">
+      <div class="progress-bar" role="progressbar" style="width: 15%">15%</div>
+    </div>
+    </div>
+    <div id="spinner-box" class="text-center mt-3 not-visible">
+        <div class="spinner-border" role="status"></div><br>
+        Your query has been submitted. Processing may take a few minutes...
+    </div>
+</div>
+
+
+<script>
+    const spinnerBox = document.getElementById('spinner-box');
+    const dataBox = document.getElementById('data-box');
+    var form = document.getElementById('affinity-selection-form');
+
+    form.addEventListener('submit', function(evt) {
+        spinnerBox.style.display = 'block';
+        dataBox.style.display = 'none';
+    });
+    // Refresh the page after going back
+    window.addEventListener("pageshow", function (event) {
+      var historyTraversal = event.persisted ||
+                             ( typeof window.performance != "undefined" &&
+                                  window.performance.navigation.type === 2 );
+      if ( historyTraversal ) {
+        window.location.reload();
+      }
+    });
+
+    var message_ele = document.getElementById("message-alert");
+    setTimeout(function(){
+       message_ele.style.display = "none";
+    }, 4000);
+    // Timeout is 4 sec
+</script>
+
+{% endblock content %}

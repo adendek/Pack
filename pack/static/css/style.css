@@ -1,0 +1,434 @@
+/* @import url("https://fonts.googleapis.com/css2?family=Anybody&display=swap"); */
+/* static/css/style.css */
+h1 {
+/*  font-family: "Anybody", cursive; */
+  text-align: center;
+  font-weight: 700;
+}
+
+.even {
+  justify-content: center;
+}
+
+.flex {
+  display: flex;
+}
+
+.my-flex-outer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.my-flex-even {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.bordered-box {
+  border: 1px solid gray;
+  padding: 2em;
+  margin: 1em;
+  border-radius: 40px;
+  justify-content: center;
+  position: relative;
+}
+
+.big-number {
+  font-size: 80px;
+  color: gray;
+  display: inline-flex;
+}
+
+.home-text-box {
+  text-align: left;
+  font-size: 20px;
+  display: inline-flex;
+  padding-left: 1em;
+}
+
+.font20 {
+  font-size: 20px;
+}
+
+.home-nav-link {
+  color: var(--bs-nav-link-color);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.home-nav-link:hover {
+  color: var(--bs-nav-link-color);
+  background-color: var(--bs-dark);
+}
+
+.upper-left {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+.hovertext {
+  border-bottom: 1px dotted black;
+}
+
+.hovertext:before {
+  content: attr(data-hover);
+  visibility: hidden;
+  opacity: 0;
+  width: 300px;
+  background-color: black;
+  color: #fff;
+  text-align: center;
+  border-radius: 5px;
+  padding: 5px 5px;
+  transition: opacity 1s ease-in-out;
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 110%;
+}
+
+.hovertext:hover:before {
+  opacity: 1;
+  visibility: visible;
+}
+
+.purchased {
+  background-color: #284038;
+  border: 2px dashed var(--bs-light);
+}
+
+.brand-logo {
+  padding: 3px;
+  width: 80px;
+  border-radius: 40px;
+}
+
+.img-thumb {
+  padding: 3px;
+}
+
+.align-right {
+  text-align: right;
+  float: right;
+}
+
+.align-center {
+  text-align: center;
+}
+
+.btn-next-fixed {
+  position: fixed;
+  right: 5em;
+  bottom: 3em;
+}
+
+.btn-next {
+  float: right;
+}
+
+.my-navbar1 {
+    background-color: #1d2124;
+}
+
+.brands-container {
+  display: flex;
+}
+
+.not-visible {
+  display: none;
+}
+
+.inline {
+  display: inline-block;
+}
+
+.stock-label-div {
+  float: right;
+}
+
+.brand-selector {
+  display: inline-block;
+  position:relative;
+  left:-33px;
+  top:12px
+}
+
+.brand-container {
+  text-align:center;
+}
+
+.brand-btn {
+  height: 70px;
+  width: 70px;
+  border-radius: 35px;
+  background-size: cover;
+}
+
+.color-bubble {
+  height: 10px;
+  width: 10px;
+  border-radius: 10px;
+  display: inline-block;
+}
+
+.container {
+  margin-top: 40px;
+}
+
+.display-4 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+th,
+td {
+  padding: 10px;
+  text-align: left;
+}
+
+.table-bordered {
+  border: 1px solid #184362;
+}
+
+.table-bordered thead th,
+.table-bordered tbody td {
+  border: 1px solid #2c353d;
+}
+
+.table-bordered thead th {
+  background-color: #373c42;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  border-color: #007bff;
+}
+
+.btn-primary:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0.375rem 0.75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #495057;
+  background-color: #fff;
+  background-clip: padding-box;
+  border: 1px solid #ced4da;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.form-control:focus {
+  color: #495057;
+  background-color: #fff;
+  border-color: #80bdff;
+  outline: 0;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.videos-container {
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+#div-slots-table {
+  width: 50%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.size-radio{
+  margin-top: 0.7em;
+}
+
+
+.bar-fixed {
+  margin-top: 3em;
+  margin-bottom: 2em;
+  bottom: 40px;
+  width: 100%%;
+}
+
+#ncombs{
+  border-style: outset;
+  border-width: 1px;
+  border-color: gray;
+  font-weight: bold;
+  background-color: #373c42;
+  padding-left: 0.5em;
+  padding-right: 0.5em;
+  padding-top: 0.2em;
+  padding-bottom: 0.2em;
+}
+
+.gray-label {
+  color:gray;
+  font-size:14px;
+  float:right;
+  margin-top: 1em;
+  margin-right: 3em;
+  text-align: right;
+}
+
+.gray-label1 {
+  color:gray;
+  font-size:14px;
+  margin-top: 1em;
+  float:right;
+}
+
+.my-card {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.footage-dropdown {
+  width: 400px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  float: right;
+  background-color:black;
+}
+
+.ad-row {
+  position: relative;
+  background-color: #292929;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 10px;
+  margin-bottom: 0.5em;
+}
+.render-btn {
+  position: absolute;
+  bottom: 5px;
+  right: 42%;
+}
+
+.report-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+}
+
+.redo-btn {
+  position: absolute;
+  bottom: 50px;
+  right: 10px;
+}
+.p-info {
+  color: gray;
+  text-align: right;
+  font-family: "Monaco";
+}
+
+.video-subtext-table {
+  font-size: 14px;
+}
+
+.video-subtext-table td {
+  padding: 5px;
+}
+
+.w-6 {
+  width: 6em;
+}
+
+.w-4 {
+  width: 4em;
+}
+
+.col-center {
+  transform: translateX(33%);
+  width: 60%;
+}
+
+.col-center-wide {
+  transform: translateX(10%);
+  width: 80%;
+}
+
+.upload-box {
+  position: relative;
+  border: 1px solid gray;
+  width: 400px;
+  height: 200px;
+}
+
+.upload-box:hover {
+  background-color: var(--bs-secondary);
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.file-upload {
+   opacity: 0.0;
+   position: absolute;
+   top: 0;
+   left: 0;
+   bottom: 0;
+   right: 0;
+   width: 100%;
+   height:100%;
+}
+
+.btn-header {
+  display: flex;
+  justify-content: space-between;
+  border-radius: 0px;
+  width: 100%;
+  margin-top: 1em;
+}
+
+.collapse-box {
+  display: flex;
+  border-radius: 0px;
+  background-color: var(--bs-dark);
+}
+
+.buttons-div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.delete {
+  color: #e74c3c;
+}
+
+.delete:hover {
+  color: #b8392c;
+}
+
+.outlined {
+  border: 1px solid gray;
+  margin: 5px;
+}
+
+.align-end {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.light-gray {
+  color: var(--bs-light);
+}

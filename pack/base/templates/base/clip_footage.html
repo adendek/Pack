@@ -1,0 +1,95 @@
+{% extends 'main.html' %}
+{% load template_filters %}
+
+{% block content %}
+<div class="container">
+    <div id="data-box">
+    <h1 class="display-4">Adjust the videos</h1>
+    <form id="video-selection-form" method="POST" action="" enctype="multipart/form-data">
+        {% csrf_token %}
+        <h5>Clip the videos</h5>
+        <p style="color: gray">By default, when creating the ads, we will fill the slots in the template with the first few seconds of the footages.
+           You can change this setting and select the clips you like by specifying their starting time.</p>
+        <h5>Change the speed of the videos</h5>
+        <p style="color: gray">Speed up or slow down the videos according to your needs. For example, to speed up the video 2x, select 200% speed.</p>
+        <div class="row">
+            {% for affinity in affinities %}
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h3 class="card-title">{{ affinity.affinity.name }}</h3>
+                    </div>
+                    <div class="card-body videos-container">
+                        {% if affinity.processedfootage_set.all %}
+                        <div class="row row-cols-md-3">
+                            {% for footage in affinity.processedfootage_set.all|dictsortreversed:"total_score" %}
+                            {% if footage.was_selected %}
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="form-check inline">
+                                        <input class="form-check-input" type="checkbox" checked
+                                               name="selected_footage_{{footage.id}}" value="{{ footage.id }}">
+                                        <label class="form-check-label">Select</label>
+                                    </div>
+                                    <div class="video-preview">
+                                        {% if not footage.footage.thumbnail %}
+                                            <video id="footage_{{footage.id}}" class="movie-player" controls="" src="{{ footage_sas_urls|get_item:footage.footage.id }}" width="100%" height="100%"></video>
+                                        {% else %}
+                                            <video id="footage_{{footage.id}}" class="movie-player" controls="" poster="{{ footage.footage.thumbnail }}" src="{{ footage.footage.url }}" width="100%" height="100%"></video>
+                                        {% endif %}
+                                    </div>
+                                    <div class="video-subtext">
+                                    <table class="video-subtext-table" cellspacing="0">
+                                        <tbody>
+                                        <tr>
+                                            <td>Starting time:</td>
+                                            <td><input class="w-6" type="number" step="any" value=0.00 name="start_{{footage.id}}" id="start_{{footage.id}}"></td>
+                                            <td><input type=button value="Get current time" onClick="getTime({{footage.id}})"></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Speed:</td>
+                                            <td><input class="w-4" type="number" value=100 name="speed_{{footage.id}}" id="speed_{{footage.id}}"><p style="font-size: 16px; display:inline;"> %</p></td>
+                                            <td><input type=button value="Set speed" onClick="setSpeed({{footage.id}})"></td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                    </div>
+
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <input type=button value="Go back" onClick="javascript:history.go(-1)">
+        <button type="submit" class="btn btn-primary btn-next" id="continue-btn" name="continue-btn">
+            <span id="btn-text">Continue</span>
+            <span id="btn-spinner" class="sr-only" role="status"
+                  aria-hidden="true"> </span>
+        </button>
+    </form>
+    <div class="progress bar-fixed">
+      <div class="progress-bar" role="progressbar" style="width: 60%">70%</div>
+    </div>
+    </div>
+</div>
+
+
+<script>
+    function getTime(footageID) {
+        const vid = document.getElementById("footage_" + footageID);
+        const currentTime = vid.currentTime;
+        var timeInput = document.getElementById("start_" + footageID);
+        timeInput.value = currentTime;
+    };
+    function setSpeed(footageID) {
+        const vid = document.getElementById("footage_" + footageID);
+        const speed = document.getElementById("speed_" + footageID);
+        vid.playbackRate = speed.value / 100;
+    };
+</script>
+
+{% endblock content %}
