@@ -1,0 +1,178 @@
+{% extends 'main.html' %}
+{% load template_filters %}
+
+{% block content %}
+<div class="container">
+    <div id="data-box">
+    <h1 class="display-4">Cart</h1>
+    <form id="video-selection-form" method="POST" action="" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="row">
+            {% for affinity in affinities %}
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h3 class="card-title">{{ affinity.affinity.name }}</h3>
+                    </div>
+                    <div class="card-body videos-container">
+                        {% if affinity.processedfootage_set.all %}
+                        <div class="row row-cols-md-3">
+                            {% for footage in affinity.processedfootage_set.all|dictsortreversed:"total_score" %}
+                            {% if footage.was_selected %}
+                            {% if footage.footage.purchased %}
+                                <div class="card purchased">
+                            {% else %}
+                                <div class="card">
+                            {% endif %}
+                                <div class="card-body">
+                                    <div class="form-check inline">
+                                        <input class="form-check-input" type="checkbox" checked
+                                               name="selected_footage_{{footage.id}}" value="{{ footage.id }}">
+                                        <label class="form-check-label">Select</label>
+                                    </div>
+                                    <div class="stock-label-div inline font20">
+                                        <span style="margin-right:5px">{{ stock_dict|get_item:footage.footage.source }}</span>
+                                        <a href="{%url 'processed-footage-edit' footage.id %}"><i class="bi bi-pencil-square edit"></i></a>
+                                    </div>
+                                    <div class="video-preview">
+                                        {% if footage.footage.content_type == 2 %}
+                                            <img class="img-thumb" src="{{ footage.footage.url }}" width="100%"/>
+                                        {% else %}
+                                        {% if not footage.footage.thumbnail %}
+                                            <video class="movie-player" controls="" src="{{ footage_sas_urls|get_item:footage.footage.id }}" width="100%" height="100%"></video>
+                                        {% else %}
+                                            <video class="movie-player" controls="" poster="{{ footage.footage.thumbnail }}" src="{{ footage.footage.url }}" width="100%" height="100%"></video>
+                                        {% endif %}
+                                        {% endif %}
+                                    </div>
+                                    <div class="my-flex-outer">
+                                        <small>Total score: {{footage.total_score|floatformat:4}}</small>
+                                        <small style="color: gray">Footage ID: {{footage.footage.pk}}</small>
+                                    </div>
+                                    <div style="color: gray; font-size: 12px;">{{footage.footage.title}}</div>
+
+                                </div>
+                                </div>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <p>No videos found for `{{affinity.affinity.name}}` affinity.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <h1 class="display-4" style="margin-top:50px">Choose the template</h1>
+        <div id="template-form">
+            <div class="row" style="margin-top:20px; margin-bottom:20px">
+                <div class="col-md-5">
+                    You can use one of the uploaded templates...
+                    <div class="row row-cols-md-1">
+                        <div class="card videos-container" style="margin-top:10px">
+                        {% for template in templates|dictsortreversed:"pk" %}
+                        <div class="card-body">
+                            <div class="form-check inline">
+                                <input type="radio" name="selected_template" value="{{ template.id }}" checked>
+                                <label>Brand: {{template.user_request.brand.name}}</label>
+                            </div>
+                            <span class="p-info align-right">{{template.user_request.time|date:"Y-m-d"}}</span>
+                            <div class="video-preview">
+                                <video class="movie-player template-video" controls="" src="{{ template_sas_urls|get_item:template.id }}" width="100%" height="100%"></video>
+                            </div>
+                            <div class="text-info">
+                                <div style="color: gray; font-size: 12px;">Uploaded by: {{template.user_request.user}}</div>
+                                <div style="color: gray; font-size: 12px;">Slots: {{template.slots}}</div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6" style="margin-left:80px">
+                    ...or add your own template: {{form.video_template}}<br>
+                    <p style="color:gray; font-size:14px;">
+                        {{ form.reusable }} Make the template available for all WallE users.
+                    </p>
+                    <div class="inline" style="margin-right:5px;">Expiration date of the template license (if applicable):</div>
+                    <div class="inline">{{ form.license_end }}</div>
+                </div>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-next" id="detect-slots-btn" name="detect-slots-btn">
+            Continue
+        </button><br><br>
+        <div class="my-flex-outer">
+            <input type=button value="Go back" onClick="javascript:history.go(-1)">
+            <button type="submit" class="btn btn-success" id="skip-btn" name="skip-btn">
+                <i class="bi-arrow-right-square"></i>
+                <span>Jump to ads generation</span>
+            </button>
+        </div>
+    </form>
+    <div class="progress bar-fixed">
+      <div class="progress-bar" role="progressbar" style="width: 50%">50%</div>
+    </div>
+    </div>
+    <div id="spinner-box" class="text-center mt-3 not-visible">
+        <div class="spinner-border" role="status"></div><br>
+        Processing video template...
+    </div>
+    <div id="spinner-box2" class="text-center mt-3 not-visible">
+        <div class="spinner-border" role="status"></div><br>
+        Generating ads. This process may take a few minutes...<br>
+        <span style="font-size: 12px">If your connection breaks, try refreshing the page.</span>
+    </div>
+</div>
+
+
+<script>
+    const spinnerBox = document.getElementById('spinner-box');
+    const spinnerBox2 = document.getElementById('spinner-box2');
+    const dataBox = document.getElementById('data-box');
+
+    const continueBtn = document.getElementById('detect-slots-btn')
+    continueBtn.addEventListener("click", () => {
+        spinnerBox.style.display = 'block';
+        dataBox.style.display = 'none';
+    });
+
+    const skipBtn = document.getElementById('skip-btn')
+    skipBtn.addEventListener("click", () => {
+        spinnerBox2.style.display = 'block';
+        dataBox.style.display = 'none';
+    });
+
+
+    // Refresh the page after going back
+    window.addEventListener("pageshow", function (event) {
+      var historyTraversal = event.persisted ||
+                             ( typeof window.performance != "undefined" &&
+                                  window.performance.navigation.type === 2 );
+      if ( historyTraversal ) {
+        window.location.reload();
+      }
+    });
+
+    var templates = document.getElementsByClassName("template-video");
+    for(var i = 0; i < templates.length; i++){
+        templates[i].addEventListener('error', function(event) {
+        this.parentElement.parentElement.style.display = 'none';
+    }, true);
+    };
+
+    const uploadField = document.getElementById("id_video_template");
+    uploadField.onchange = function() {
+        if(this.files[0].size > 250 * 1024 * 1024) {
+           alert(`The file ${this.files[0].name} you are trying to upload is too large (${(this.files[0].size/(1024*1024)).toFixed(2)} MB). The maximum file size allowed is 250MB. For assistance with larger files, please contact the support team at walle@bayer.com.`);
+           this.value = "";
+        }
+    };
+
+    var message_ele = document.getElementById("message-alert");
+    setTimeout(function(){
+       message_ele.style.display = "none";
+    }, 4000);
+    // Timeout is 4 sec
+</script>
+
+{% endblock content %}

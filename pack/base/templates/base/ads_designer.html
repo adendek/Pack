@@ -1,0 +1,87 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+<div class="home-container">
+  <h1 class="display-4">Welcome to WallE!</h1>
+   <h5 class="display-8" style="text-align: center"> Hyper-personalizing marketing using AI. </h5>
+  <br>
+  To continue, please provide audience description and select the brand.
+  <div class="mt-4">
+    <form method="POST"  id="text-processing-form" action="">
+      {% csrf_token %}
+      <div class="mb-3">
+          <div class="row">
+              <div class="col">
+                  <p>Audience description:</p>
+                  <div class="form-group">
+                      {{ form.description }}
+                  </div>
+              </div>
+              <div class="col" style="color: gray">
+                  <p>Example:</p>
+                  <i>
+                      Women, 25 to 34 years old. Hardworking and always on the move, they seek to learn new things
+                      that allow them to advance in their career or life.<br>
+                      Situations and moments: Personal achievements (new job, a promotion, days at the office)
+                      Relationships (bachelorette party, wedding) Experiences (concerts, new learnings,
+                      going out with friends).
+                  </i>
+
+              </div>
+
+          </div>
+
+          <br><p>Brand:</p>
+          <div class="brands-container">
+              {% for brand in form.brand %}
+                <div class="brand-container mx-2">
+                    <div class="brand-selector">{{ brand.tag }}</div>
+                    <div>
+                        <img class="brand-logo" src="{% static brand.choice_label.logo %}">
+                        <br>
+                        {% for color in brand.choice_label.colors %}
+                            <div class="color-bubble" style="background-color: rgb({{ color.0 }}, {{ color.1 }}, {{ color.2 }});"></div>
+                        {% endfor %}
+                    </div>
+                </div>
+              {% endfor %}
+          </div>
+          <button type="submit" class="btn btn-primary btn-next" id="submit_description">
+            <span id="btn-text">Find Affinities</span>
+            <span id="btn-spinner" class="sr-only" role="status"></span>
+          </button>
+          <br>
+      </div>
+
+    </form>
+  </div>
+  <div class="progress bar-fixed">
+    <div class="progress-bar" role="progressbar" style="width: 2%">0%</div>
+  </div>
+</div>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var selectDescriptionBtn = document.getElementById('submit_description');
+        var btnSpinner = document.getElementById('btn-spinner');
+        var descriptionSelectionForm = document.getElementById('text-processing-form');
+
+        descriptionSelectionForm.addEventListener('submit', function() {
+            selectDescriptionBtn.disabled = true;
+            btnSpinner.style.display = 'inline-block';
+        });
+    });
+    // Refresh the page after going back
+    window.addEventListener("pageshow", function (event) {
+      var historyTraversal = event.persisted ||
+                             ( typeof window.performance != "undefined" &&
+                                  window.performance.navigation.type === 2 );
+      if ( historyTraversal ) {
+        window.location.reload();
+      }
+    });
+</script>
+
+{% endblock %}

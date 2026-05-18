@@ -1,0 +1,100 @@
+{% extends 'main.html' %}
+{% load template_filters %}
+
+{% block content %}
+<div class="container">
+    <div id="data-box">
+    <h1 class="display-4">Affinity combinations</h1>
+    <p style="color: gray; margin: 2em;">Selecting a lot of footages would quickly enlarge
+        the number of possible ad combinations, greatly prolonging the waiting time.
+        We aim to reduce that effect by setting a maximum number of times each affinity can occur in the final ad.
+        Moreover, we will only produce one video for each affinity combination.<br>Max values in the table cannot be
+        higher than the number of slots in the template.
+    </p>
+    <form id="slots-form" method="POST" action="">
+        {% csrf_token %}
+        <div class="my-flex-even" style="margin-top: 2em; height: 400px;">
+        <div class="col-md-4">
+        <div>
+        <table class="table table-bordered" id="nmax-table" name="nmax-table">
+            <caption style="text-align:center; caption-side:top; color:white;">
+                What's the highest number of videos we should include from each affinity per one ad?</caption>
+            <thead>
+                <tr>
+                <th>Affinity</th>
+                <th>Max</th>
+                </tr>
+            </thead>
+            <tbody id="slots-table-body">
+            {% for affinity in affinities %}
+                <tr>
+                <td>{{affinity.affinity.name}}</td>
+                <td><input type="number" value={{nmax|get_item_str:affinity.pk}} min="{{min_nmax}}" max="{{max_nmax|get_item:affinity.pk}}" name="nmax_{{affinity.pk}}"></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        </div>
+            <div class="col-md-4">
+                <div class="my-flex" style="margin-top:2em;">
+                <span>Number of videos to be generated: <span id="ncombs">{{ncombs}}</span></span>
+                <button type="submit" class="btn btn-secondary" id="calc-combinations-btn" name="calc-combinations-btn">
+                    <i class="bi-arrow-clockwise"></i>
+                    <span>Recalculate</span>
+                </button>
+                </div>
+                <div style="margin-top:2em;">
+                <button type="button" class="btn btn-secondary flex" data-bs-toggle="collapse" data-bs-target="#details-box" aria-expanded="false" aria-controls="details-box">
+                    <span>Details <i class="bi-chevron-down" style="font-size: 14px;"></i></span>
+                </button>
+                <div class="card card-body collapse" id="details-box">
+                {% for comb in combs %}
+                  <span style="font-size:12px;">{{forloop.counter}}. {{affinities|get_affinities:comb}}</span>
+                {% endfor %}
+                </div>
+                </div>
+            </div>
+        </div>
+        <input type=button value="Go back" onClick="javascript:history.go(-1)">
+        <button type="submit" class="btn btn-primary btn-next" id="generate-ads-btn" name="generate-ads-btn">
+            <span id="btn-text">Generate the ads</span>
+            <span id="btn-spinner" class="sr-only" role="status"
+                  aria-hidden="true"> </span>
+        </button>
+
+    </form>
+    <div class="progress bar-fixed">
+      <div class="progress-bar" role="progressbar" style="width: 75%">80%</div>
+    </div>
+    </div>
+    <div id="spinner-box" class="text-center mt-3 not-visible">
+        <div class="spinner-border" role="status"></div><br>
+        Generating ads. This process may take a few minutes...<br>
+        <span style="font-size: 12px">If your connection breaks, try refreshing the page.</span>
+    </div>
+
+</div>
+
+
+<script>
+    const spinnerBox = document.getElementById('spinner-box');
+    const dataBox = document.getElementById('data-box');
+    var form = document.getElementById('slots-form');
+
+    form.addEventListener('submit', function(evt) {
+        spinnerBox.style.display = 'block';
+        dataBox.style.display = 'none';
+    });
+    // Refresh the page after going back
+    window.addEventListener("pageshow", function (event) {
+      var historyTraversal = event.persisted ||
+                             ( typeof window.performance != "undefined" &&
+                                  window.performance.navigation.type === 2 );
+      if ( historyTraversal ) {
+        window.location.reload();
+      }
+    });
+</script>
+
+{% endblock content %}

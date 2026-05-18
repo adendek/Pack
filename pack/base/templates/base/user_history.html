@@ -1,0 +1,120 @@
+{% extends 'main.html' %}
+{% load filters %}
+
+{% block content %}
+<div class="container">
+    <form id="report-form" method="POST" action="">
+    {% csrf_token %}
+    <h1 class="display-4">Your history</h1>
+
+    <div class="row">
+        {% for user_request in user_requests|dictsortreversed:"time" %}
+        <p class="p-info">Request id: {{ user_request.pk }} <br> Created: {{ user_request.time }} GMT +00:00</p>
+        <h5>Brand: {{ user_request.brand.name }}</h5>
+        <p>Description: {{ user_request.description }}</p>
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5>SELECTED FOOTAGES</h5>
+                </div>
+                <div class="card-body videos-container">
+                    {% for affinity in user_request.processedaffinity_set.all|was_selected %}
+                        <h5>{{ affinity.affinity.name }}</h5>
+                        <div class="row row-cols-md-3">
+                        {% for footage in affinity.processedfootage_set.all|dictsortreversed:"total_score" %}
+                        {% if footage.was_selected %}
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="video-preview">
+                                    {% if footage.footage.content_type == 2 %}
+                                        <img class="img-thumb" src="{{ footage.footage.url }}" width="100%"/>
+                                    {% else %}
+                                    {% if not footage.footage.thumbnail %}
+                                        <video class="movie-player" controls="" src="{{ footage_sas_urls|get_item:footage.footage.id }}" width="100%" height="100%"></video>
+                                    {% else %}
+                                        <video class="movie-player" controls="" poster="{{ footage.footage.thumbnail }}" src="{{ footage.footage.url }}" width="100%" height="100%"></video>
+                                    {% endif %}
+                                    {% endif %}
+                                </div>
+                                <div class="text-info">
+                                    <div class="my-flex-outer">
+                                        <small>Total score: {{footage.total_score|floatformat:4}}</small>
+                                        <small style="color: gray">Footage ID: {{footage.footage.pk}}</small>
+                                    </div>
+                                    <div style="color: gray; font-size: 12px;">{{footage.footage.title}}</div>
+                                </div>
+
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% endfor %}
+                        </div>
+                    {% endfor %}
+
+                </div>
+            </div>
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5>SELECTED ADS</h5>
+                </div>
+                <div class="card-body videos-container" id="ads-{{user_request.pk}}">
+                        <div class="row row-cols-md-3" style="margin-bottom: 60px">
+                        {% for video in user_request.video_set.all|was_selected %}
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="video-preview">
+                                    {% if video.pk in video_sas_urls %}
+                                        <video class="movie-player" controls="" src="{{ video_sas_urls|get_item:video.id }}" width="100%" height="100%"></video>
+                                    {% else %}
+                                        <video class="movie-player" controls="" src="" width="100%" height="100%"></video>
+                                    {% endif %}
+                                </div>
+                                <div class="text-info align-end">
+                                    <small style="color: gray">Ad ID: {{video.pk}}</small>
+                                </div>
+                                <div class="row row-cols-md-3">
+                                {% for footage in video.footage_order|get_footages %}
+                                    {% if not footage.footage.thumbnail %}
+                                        <img class="img-thumb" src="{{ thumbnail_sas_urls|get_item:footage.footage.pk }}"/>
+                                    {% else %}
+                                        <img class="img-thumb" src="{{footage.footage.thumbnail}}"/>
+                                    {% endif %}
+                                {% endfor %}
+                                </div>
+
+                            </div>
+                        </div>
+                        {% endfor %}
+                        </div>
+                    {% if user_request.video_set.all|was_selected %}
+                    <button type="submit" class="btn btn-warning redo-btn" id="redo_btn_{{user_request.pk}}" name="render-vid-btn_{{user_request.pk}}" onclick="showSpinner({{user_request.pk}})">
+                        <i class="bi-arrow-clockwise"></i>
+                        <span>Recalculate the ads</span>
+                    </button>
+                    <button type="submit" class="btn btn-primary report-btn" id="report-btn-{{user_request.pk}}" name="report-btn_{{user_request.pk}}">
+                        <span id="btn-text">Generate report</span>
+                    </button>
+                    {% endif %}
+                </div>
+                <div id="spinner-box-{{user_request.pk}}" class="text-center mt-3 not-visible">
+                    <div class="spinner-border" role="status"></div><br>
+                    Generating the ads...
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    </form>
+</div>
+
+<script>
+    function showSpinner(user_request_id) {
+        const spinnerBox = document.getElementById('spinner-box-'+user_request_id);
+        const adsBox = document.getElementById('ads-'+user_request_id);
+        spinnerBox.style.display = 'block';
+        adsBox.style.display = 'none';
+    };
+</script>
+
+
+{% endblock content %}
+
+

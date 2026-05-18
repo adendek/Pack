@@ -1,0 +1,44 @@
+{% extends 'main.html' %}
+{% load template_filters %}
+
+{% block content %}
+<div class="container">
+    <div id="data-box">
+    <h1 class="display-4">Final ads</h1>
+    <form id="video-selection-form" method="POST" action="" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="col-center">
+            <input type=button value="Download all ads" class="btn btn-primary align-right"
+                   style="margin-right:2em" onClick="downloadAds()">
+            <br>
+            {% for video in videos %}
+                <div class="card" style="margin: 20px;">
+                    <div class="card-body">
+                        <div class="video-preview">
+                            <video class="movie-player" controls="" src="{{ video_sas_urls|get_item:video.id }}" width="100%" height="100%"></video>
+                            <a href="{{ video_sas_urls|get_item:video.id }}" download class="dwnl" style="display:none">Download video</a>
+                        </div>
+                        <div class="text-info">
+                            <small>{{video|get_affinities_from_video}}</small>
+                        </div>
+                        <p style="color:gray; font-size: 12px;">
+                            {{video.ads_query.user_request}}
+                        </p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <input type=button value="Go back" onClick="javascript:history.go(-1)">
+    </form>
+    </div>
+</div>
+
+<script>
+    function downloadAds(){
+        const btns = document.getElementsByClassName('dwnl');
+        for (var i = 0; i < btns.length; i++) {
+            btns[i].click();
+        };
+    };
+</script>
+{% endblock content %}

@@ -1,0 +1,16 @@
+{%extends 'main.html'%}
+
+{%block content%}
+<div class="center">
+	<form method="post">
+		{% csrf_token %}
+		<h2>Delete Video</h2>
+		<p>Are you sure that you want to delete "{{object}}"?</p>
+		<p class="form-buttons">
+			<a href="{% url 'user_content' %}" class="btn outlined">Cancel</a>
+			<input type="submit" class="btn btn-danger" value="Delete">
+		</p>
+	</form>
+</div>
+
+{%endblock content%}

@@ -1,0 +1,85 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<div class="container">
+    <h1 class="display-4">Adjust template information</h1>
+    <p style="text-align: center; color:gray;"> Specify placement of the slots in the template. The slots will be automatically filled with stock videos.</p>
+    <form id="slots-form" method="POST" action="">
+        {% csrf_token %}
+        <div class="row" style="margin-bottom: 10em;">
+        <div class="col-md-7">
+        <div id="div-slots-table" style="margin-top: 1em;">
+        <table class="table table-bordered" id="slots-table" name="slots-table">
+            <caption style="text-align:center; caption-side:top; color:white;">
+                Slots detected based on the uploaded template:</caption>
+            <thead>
+                <tr>
+                <th>#</th>
+                <th>Start of slot [sec]</th>
+                <th>End of slot [sec]</th>
+                </tr>
+            </thead>
+            <tbody id="slots-table-body">
+            {% for slot in slots %}
+                <tr>
+                <td>{{forloop.counter}}</td>
+                <td><input type="number" step="0.01" value={{slot.0}} name="slot_start"></td>
+                <td><input type="number" step="0.01" value={{slot.1}} name="slot_end"></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <div style="color: gray" class="inline align-right">Add a slot
+        <button type="button" class="btn btn-success" id="add-row-btn" name="add-row-btn" style="font-size: 10px; ">
+        <i class="bi-plus-lg"></i></button></div>
+
+        </div>
+        </div>
+        <div class="col-md-5">
+            <p style="margin-top: 2em;">Desired video size [px]:</p>
+                <input type="radio" name="size" value="small" class="size-radio" checked>
+            Small ({% widthratio width 3 1 %} x {% widthratio height 3 1 %}, recommended)<br>
+                <input type="radio" name="size" value="medium" class="size-radio">
+            Medium ({% widthratio width 2 1 %} x {% widthratio height 2 1 %})<br>
+                <input type="radio" name="size" value="large" class="size-radio">
+            Large ({{width}} x {{height}}, template size)<br>
+                <input type="radio" name="size" value="xlarge" class="size-radio">
+            Very large ({% widthratio width 1 2 %} x {% widthratio height 1 2 %})<br>
+            <input type="radio" name="size" value="other" class="size-radio"> Other:
+            <input type="number" name="other_w" placeholder="width" />
+            x <input type="number" name="other_h" placeholder="height" />
+        </div>
+        </div>
+        <input type=button value="Go back" onClick="javascript:history.go(-1)">
+        <button type="submit" class="btn btn-primary btn-next" id="continue-btn" name="continue-btn">
+            <span id="btn-text">Continue</span>
+            <span id="btn-spinner" class="sr-only" role="status"
+                  aria-hidden="true"> </span>
+        </button>
+    </form>
+    <div class="progress bar-fixed">
+      <div class="progress-bar" role="progressbar" style="width: 60%">60%</div>
+    </div>
+
+</div>
+
+
+<script>
+    var table = document.getElementById('slots-table');
+    var cells = table.getElementsByTagName('td');
+    var add_row_btn = document.getElementById('add-row-btn');
+    var table_body = document.getElementById('slots-table-body');
+    add_row_btn.onclick = addRow;
+
+    function addRow() {
+      console.log('adding row');
+      var cells = table.getElementsByTagName('td');
+      var start_i = cells.length * 2/3;
+      new_row = '<tr><td>' + (start_i / 2 + 1) + '</td>';
+      new_row += '<td><input name="slot_start" placeholder="start"></td>';
+      new_row += '<td><input name="slot_end" placeholder="end"></td></tr>';
+      table_body.innerHTML += new_row;
+    }
+</script>
+
+{% endblock content %}

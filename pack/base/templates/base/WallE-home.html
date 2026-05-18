@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <link rel="shortcut icon" href="http://127.0.0.1:8000/static/images/MAIN%20LOGO%20favicon.png" type="image/x-icon">
+  <title>WallE</title>
+  <link rel="stylesheet" defer href="./WallE-home_files/bootstrap.min.css">
+  <link rel="stylesheet" href="./WallE-home_files/style.css">
+  <link rel="stylesheet" href="./WallE-home_files/bootstrap-icons.css">
+  <script src="./WallE-home_files/bootstrap.bundle.min.js"></script>
+  <script src="./WallE-home_files/gsap.min.js"></script>
+  <script src="./WallE-home_files/animate.js"></script>
+
+</head>
+
+<body>
+  <section class="loader">
+    <span class="loader__text"><span>Science</span></span>
+    <span class="loader__text"><span>for</span></span>
+    <span class="loader__text"><span>better</span></span>
+    <div class="loader__slice"></div>
+    <div class="loader__slice"></div>
+    <div class="loader__slice"></div>
+  </section>
+
+
+
+  <section class="hero">
+    <nav class="navbar navbar-expand-lg navbar-dark my-navbar">
+      <div class="container">
+        <a class="navbar-brand" href="http://127.0.0.1:8000/">
+          <img src="./WallE-home_files/MAIN LOGO cut.png" alt="LOGO" width="250">
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="http://127.0.0.1:8000/history">admin's history</a>
+            </li>
+            <li class="nav-item">
+              <form action="http://127.0.0.1:8000/logout" method="post" id="logout-form">
+                <input type="hidden" name="csrfmiddlewaretoken" value="HXiEYSHQCWt5znZN1sA2WRpU8S7Yyexmwvd8FjRZ6qUtOVvBcujKBqGphi2LuEyO">
+                <button type="submit" class="nav-link btn btn-link">Logout</button>
+              </form>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <div class="container">
+      <div class="home-container">
+        <h1 class="display-4">Welcome to WallE!</h1>
+        <h5 class="display-8" style="text-align: center"> Hyper-personalizing marketing using AI. </h5>
+        <br>
+        <div class="row">
+          <div class="col-md-1">
+          </div>
+          <div class="col-md-3 bordered-box">
+            <a class="nav-link align-right" href="http://127.0.0.1:8000/start_creator">
+              <div class="big-number">1</div>
+              <div class="home-text-box">
+                Design personalized ads from scratch
+              </div>
+            </a>
+          </div>
+          <div class="col-md-3 bordered-box">
+            <div class="big-number">2</div>
+            <div class="home-text-box">
+              <br>Upload videos
+            </div>
+          </div>
+          <div class="col-md-3 bordered-box">
+            <a class="nav-link align-right" href="http://127.0.0.1:8000/ads_assembler">
+              <div class="big-number">3</div>
+              <div class="home-text-box">
+                <br>Assemble final ads
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+</body>
+
+</html>

@@ -1,0 +1,21 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+    <div class="welcome-section" style="flex: 1; min-width: 320px;">
+        <h1 class="display-4" style="text-align: center;">Zapraszamy do Watahy!</h1>
+        <h5 class="display-8" style="text-align: center;">Pierwszej sieci społecznościowej dla Właścicieli i Psów!</h5>
+
+        <!-- Centered Logo -->
+        <div style="display: flex; justify-content: center; margin: 30px 0;">
+            <img src="{% static 'images/MAIN LOGO.png' %}" alt="Wataha Logo" style="max-width: 320px; width: 100%; height: auto;">
+        </div>
+
+        <div class="row even">
+            <p style="color: #cc3636;" class="flex-center p-3">Jeżeli nie posiadasz konta, prosimy o rejestrację.</p>
+        </div>
+    </div>
+
+
+</div>
+{% endblock %}

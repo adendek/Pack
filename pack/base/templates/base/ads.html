@@ -1,0 +1,131 @@
+{% extends 'main.html' %}
+{% load template_filters %}
+
+{% block content %}
+<div class="container">
+    <h1 class="display-4">Select final ads:</h1>
+    <form id="video-selection-form" method="POST" action="">
+        {% csrf_token %}
+        {% for video in videos %}
+        <div class="row ad-row">
+            <div class="col-7" style="margin-top: 3em;">
+                {% for orig_footage in default_footages|get_item:video.id %}
+                  <div style="margin-top: 0.5em;">
+                  <label for="new-footages-{{video.id}}_{{forloop.counter}}">{{orig_footage.affinity.affinity.name}}:</label>
+                  <select onchange="updateImgs()" name="{{video.id}}" id="new-footages-{{video.id}}_{{forloop.counter}}" class="footage-dropdown">
+                      {% for footage in orig_footage.affinity.processedfootage_set.all|dictsortreversed:"total_score" %}
+                        {% if footage.was_selected %}
+                          {% if footage.pk == default_footage_ids|get_item:video.id|get_item_i:forloop.parentloop.counter %}
+                            <option value="{{footage.pk}}_{{forloop.parentloop.counter0}}" selected>{{footage.footage.title}}</option>
+                          {% else %}
+                            <option value="{{footage.pk}}_{{forloop.parentloop.counter0}}">{{footage.footage.title}}</option>
+                          {% endif %}
+                        {% endif %}
+                      {% endfor %}
+                  </select>
+                  </div>
+                {% endfor %}
+                <br>
+                <div class="row row-cols-md-4">
+                {% for orig_footage in default_footages|get_item:video.id %}
+                  {% with i=forloop.counter0 %}
+                    {% for footage in orig_footage.affinity.processedfootage_set.all|dictsortreversed:"total_score" %}
+                      {% if footage.was_selected %}
+                        {% if not footage.footage.thumbnail %}
+                            <img class="img-thumb" id="{{video.pk}}_{{footage.pk}}_{{i}}" style="display:none" src="{{ thumbnail_sas_urls|get_item:footage.footage.pk }}"/>
+                        {% else %}
+                            <img class="img-thumb" id="{{video.pk}}_{{footage.pk}}_{{i}}" style="display:none" src="{{footage.footage.thumbnail}}"/>
+                        {% endif %}
+                      {% endif %}
+                    {% endfor %}
+                  {% endwith %}
+                {% endfor %}
+                </div>
+                <button type="submit" class="btn btn-primary render-btn" id="btn_{{video.pk}}" name="render-vid-btn_{{video.pk}}">
+                    <i class="bi-arrow-clockwise"></i>
+                    <span>Recalculate</span>
+                </button>
+            </div>
+            <div class="col-5">
+            <div class="card" id="video-box-{{video.pk}}">
+                <div class="card-body">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="selected_video_{{video.pk}}"
+                            value="{{ video.pk }}">
+                        <label class="form-check-label">Select</label>
+                    </div>
+                    <div class="video-preview">
+                        <video class="movie-player" controls="" src="{{ video_sas_urls|get_item:video.pk }}" width="100%" height="100%"></video>
+                    </div>
+                    <div class="text-info">
+                        <small>id: {{video.pk}}</small>
+                    </div>
+                </div>
+            </div>
+                <div id="spinner-box-{{video.pk}}" class="text-center mt-3 not-visible">
+                    <div class="spinner-border" role="status"></div><br>
+                    Generating ad...
+                </div>
+            </div>
+
+        </div>
+        {% endfor %}
+        <div class="btn-next">
+        <button type="submit" class="btn btn-secondary" id="report-btn" name="report-btn">
+            Generate report
+        </button><br>
+
+        <button type="submit" class="btn btn-primary" id="go-to-upload-btn" name="go-to-upload-btn" style="margin-top:1em">
+            Go to file upload
+        </button><br>
+
+        </div>
+    </form>
+    <input type=button value="Go back" onClick="javascript:history.go(-1)">
+    <div class="progress bar-fixed" style="margin-top:7em">
+      <div class="progress-bar" role="progressbar" style="width: 90%">90%</div>
+    </div>
+</div>
+
+<script>
+    updateImgs();
+
+    var buttons = document.getElementsByClassName("render-btn");
+    var buttonsCount = buttons.length;
+    for (var i = 0; i < buttonsCount; i += 1) {
+        buttons[i].onclick = function(e) {
+            vid_id = this.id.slice(4)
+            const spinnerBox = document.getElementById('spinner-box-'+vid_id);
+            const videoBox = document.getElementById('video-box-'+vid_id);
+            spinnerBox.style.display = 'block';
+            videoBox.style.display = 'none';
+        };
+    }
+
+    var videos = document.getElementsByClassName("movie-player");
+    var videosCount = videos.length;
+    for (var i = 0; i < videosCount; i += 1) {
+        if (videos[i].getAttribute('src') == "") {
+            alert("Some of the ads didn't load properly. Please refresh the page.");
+            break;
+        }
+    }
+
+    function updateImgs() {
+        const vals = document.getElementsByClassName('footage-dropdown');
+        var all_imgs = document.getElementsByClassName("img-thumb");
+        for(var i = 0; i < all_imgs.length; i++){
+            all_imgs[i].style.display = "none";
+        }
+
+        for (var i = 0; i < vals.length; i++) {
+            const selected_footage_id = vals.item(i).value;
+            const video_id = vals.item(i).name;
+            const img = document.getElementById(video_id + '_' + selected_footage_id);
+            img.style.display = "inline-block";
+        }
+    };
+</script>
+
+
+{% endblock content %}

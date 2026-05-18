@@ -1,0 +1,28 @@
+{%extends 'main.html'%}
+
+{%block content%}
+<form method="post">
+    {% csrf_token %}
+    <h2>Edit Video</h2>
+    <div class="row" style="width: 100%; margin-top: 2em;">
+      <div class="col-md-6">
+          <p style="margin-left: 2em">Source: {{ form.source }}</p>
+          <p style="margin-left: 2em">
+              Expiration date of the video license (if applicable): {{ form.license_end }}
+          </p>
+          <p style="margin-left: 2em; color:gray; font-size:14px;">
+              {{ form.reusable }} Make the video available for all WallE users.
+          </p>
+      </div>
+
+      <div class="col-md-6">
+          <p style="margin: 2em">Description of the video:<br>{{ form.title }}</p>
+      </div>
+    </div>
+    <p class="form-buttons">
+        <a href="{% url 'user_content' %}" class="btn outlined">Cancel</a>
+        <input type="submit" class="btn btn-primary" value="Save">
+    </p>
+</form>
+
+{%endblock content%}

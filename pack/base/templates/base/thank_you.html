@@ -1,0 +1,12 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container">
+    <h1>Thank you for using our application!</h1>
+    <p>The report was sent to your email: {{ user.email }}.</p>
+    <a href="{% url 'home' %}" class="btn btn-primary">Start Again</a>
+</div>
+
+{% endblock content %}
